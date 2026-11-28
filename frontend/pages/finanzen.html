@@ -88,21 +88,18 @@
         </div>
     </footer>
 <script>
-    // Funktion zum Laden der Finanzdaten vom Backend und Aktualisieren der Seite
+    // Funktion zum Laden der Finanzdaten vom Backend
     async function ladeFinanzdaten() {
       try {
-        // Ersetzen Sie den Link unten durch den echten Endpoint Ihres Servers
         const response = await fetch('http://localhost:8080/api/finanzen');
         const daten = await response.json();
 
-        // 1. Finanzielle Zusammenfassung aktualisieren
         document.getElementById('gesamtkosten').textContent = daten.gesamtkosten + ' €';
         document.getElementById('gesamtumsatz').textContent = daten.gesamtumsatz + ' €';
         document.getElementById('ergebnis').textContent = daten.ergebnis + ' €';
 
-        // 2. Mitarbeitertabelle aktualisieren
         const mitarbeiterTbody = document.querySelectorAll('table tbody')[0];
-        mitarbeiterTbody.innerHTML = ''; // Statisches Beispiel entfernen
+        mitarbeiterTbody.innerHTML = '';
         daten.mitarbeiter.forEach(m => {
           mitarbeiterTbody.innerHTML += `
             <tr>
@@ -110,23 +107,20 @@
               <td>${m.rolle}</td>
               <td>${m.monatslohn}</td>
               <td>
-                <button type="button">Ändern</button>
-                <button type="button">Löschen</button>
+                <button type="button" onclick="loeschen('mitarbeiter', ${m.id})">Löschen</button>
               </td>
             </tr>`;
         });
 
-        // 3. Kostenübersicht aktualisieren
         const kostenTbody = document.querySelectorAll('table tbody')[1];
-        kostenTbody.innerHTML = ''; // Statisches Beispiel entfernen
+        kostenTbody.innerHTML = '';
         daten.kosten.forEach(k => {
           kostenTbody.innerHTML += `
             <tr>
               <td>${k.kostenart}</td>
               <td>${k.betrag}</td>
               <td>
-                <button type="button">Ändern</button>
-                <button type="button">Löschen</button>
+                <button type="button" onclick="loeschen('kosten', ${k.id})">Löschen</button>
               </td>
             </tr>`;
         });
@@ -136,7 +130,48 @@
       }
     }
 
-    // Funktion beim Laden der Seite automatisch ausführen
+    // Funktion zum Senden neuer Daten an das Backend
+    async function datenSenden(endpoint, datenObjekt) {
+      try {
+        const response = await fetch(`http://localhost:8080/api/${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datenObjekt)
+        });
+        if (response.ok) {
+          ladeFinanzdaten(); // Tabelle nach Änderung neu laden
+        }
+      } catch (fehler) {
+        console.error('Fehler beim Senden der Daten:', fehler);
+      }
+    }
+
+    // Beispiel für das Hinzufügen eines Mitarbeiters (Formular-Event)
+    // Passe die IDs 'mitarbeiterForm' und die Input-Felder an dein HTML an
+    document.getElementById('mitarbeiterForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const neuerMitarbeiter = {
+        name: document.getElementById('nameInput').value,
+        rolle: document.getElementById('rolleInput').value,
+        monatslohn: document.getElementById('lohnInput').value
+      };
+      datenSenden('mitarbeiter', neuerMitarbeiter);
+    });
+
+    // Funktion zum Löschen eines Eintrags
+    async function loeschen(typ, id) {
+      try {
+        const response = await fetch(`http://localhost:8080/api/${typ}/${id}`, {
+          method: 'DELETE'
+        });
+        if (response.ok) {
+          ladeFinanzdaten();
+        }
+      } catch (fehler) {
+        console.error('Fehler beim Löschen:', fehler);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', ladeFinanzdaten);
   </script>
 </body>
