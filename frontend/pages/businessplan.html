@@ -84,5 +84,74 @@
             <span id="backend-status" class="backend-status">Klick-Prototyp (Vorschau)</span>
         </div>
     </footer>
+<script>
+  // 1. Funktion zum Laden aller Pläne
+  async function ladePlaene() {
+    try {
+      const response = await fetch('http://localhost:8080/api/plaene');
+      if (!response.ok) throw new Error('Fehler beim Laden der Pläne.');
+      const plaene = await response.json();
+      
+      const container = document.getElementById('plaene-container');
+      if (container) {
+        container.innerHTML = '';
+        plaene.forEach(plan => {
+          container.innerHTML += `
+            <div class="plan-card">
+              <h3>${plan.name}</h3>
+              <p><strong>Branche:</strong> ${plan.branche}</p>
+            </div>
+          `;
+        });
+      }
+    } catch (error) {
+      zeigeMeldung('Konnte die Pläne nicht laden. Bitte Server prüfen.', true);
+    }
+  }
+
+  // 2. Funktion zum Speichern eines neuen Plans
+  async function erstellePlan(event) {
+    event.preventDefault();
+    const name = document.getElementById('planName').value;
+    const branche = document.getElementById('planBranche').value;
+
+    try {
+      const response = await fetch('http://localhost:8080/api/plaene', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, branche })
+      });
+
+      if (!response.ok) throw new Error('Speichern fehlgeschlagen.');
+      
+      zeigeMeldung('Plan erfolgreich gespeichert!', false);
+      document.getElementById('planForm').reset();
+      ladePlaene(); // Liste aktualisieren
+    } catch (error) {
+      zeigeMeldung('Fehler beim Speichern des Plans. Bitte erneut versuchen.', true);
+    }
+  }
+
+  // 3. Hilfsfunktion für verständliche Meldungen
+  function zeigeMeldung(text, istFehler) {
+    let meldungBox = document.getElementById('status-meldung');
+    if (!meldungBox) {
+      meldungBox = document.createElement('div');
+      meldungBox.id = 'status-meldung';
+      document.querySelector('main').prepend(meldungBox);
+    }
+    meldungBox.textContent = text;
+    meldungBox.style.padding = '10px';
+    meldungBox.style.margin = '10px 0';
+    meldungBox.style.borderRadius = '5px';
+    meldungBox.style.backgroundColor = istFehler ? '#ffcccc' : '#ccffcc';
+    meldungBox.style.color = istFehler ? '#cc0000' : '#006600';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    ladePlaene();
+    document.getElementById('planForm')?.addEventListener('submit', erstellePlan);
+  });
+</script>
 </body>
 </html>
