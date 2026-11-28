@@ -87,5 +87,57 @@
             <span>Gruppe 5 · Hochschule Mittweida · WS 2026/27</span>
         </div>
     </footer>
+<script>
+    // Funktion zum Laden der Finanzdaten vom Backend und Aktualisieren der Seite
+    async function ladeFinanzdaten() {
+      try {
+        // Ersetzen Sie den Link unten durch den echten Endpoint Ihres Servers
+        const response = await fetch('http://localhost:8080/api/finanzen');
+        const daten = await response.json();
+
+        // 1. Finanzielle Zusammenfassung aktualisieren
+        document.getElementById('gesamtkosten').textContent = daten.gesamtkosten + ' €';
+        document.getElementById('gesamtumsatz').textContent = daten.gesamtumsatz + ' €';
+        document.getElementById('ergebnis').textContent = daten.ergebnis + ' €';
+
+        // 2. Mitarbeitertabelle aktualisieren
+        const mitarbeiterTbody = document.querySelectorAll('table tbody')[0];
+        mitarbeiterTbody.innerHTML = ''; // Statisches Beispiel entfernen
+        daten.mitarbeiter.forEach(m => {
+          mitarbeiterTbody.innerHTML += `
+            <tr>
+              <td>${m.name}</td>
+              <td>${m.rolle}</td>
+              <td>${m.monatslohn}</td>
+              <td>
+                <button type="button">Ändern</button>
+                <button type="button">Löschen</button>
+              </td>
+            </tr>`;
+        });
+
+        // 3. Kostenübersicht aktualisieren
+        const kostenTbody = document.querySelectorAll('table tbody')[1];
+        kostenTbody.innerHTML = ''; // Statisches Beispiel entfernen
+        daten.kosten.forEach(k => {
+          kostenTbody.innerHTML += `
+            <tr>
+              <td>${k.kostenart}</td>
+              <td>${k.betrag}</td>
+              <td>
+                <button type="button">Ändern</button>
+                <button type="button">Löschen</button>
+              </td>
+            </tr>`;
+        });
+
+      } catch (fehler) {
+        console.error('Fehler beim Laden der Finanzdaten:', fehler);
+      }
+    }
+
+    // Funktion beim Laden der Seite automatisch ausführen
+    document.addEventListener('DOMContentLoaded', ladeFinanzdaten);
+  </script>
 </body>
 </html>
