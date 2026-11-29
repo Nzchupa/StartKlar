@@ -1,0 +1,50 @@
+# Sprint 2 Review, Retrospektive & Sprint 3 Planning
+
+**Projekt:** StartKlar – Businessplantool (Gruppe 5)  
+**Datum:** [03.12.2026]  
+**Teilnehmer:** Ali, Mohammad, Youssef, Nazar, Leon, Maximilian  
+
+---
+
+## 1. Sprint 2 Review
+* **Vorgeführte Funktionen (Lauffähige Anwendung):**
+  * Frontend-Prototypen (Unternehmensdaten, Kostenplanung, Umsatzplanung, Finanzen, Admin-Bereich)
+  * Backend-Grundstruktur & Datenbank-Vorbereitung (Spring Boot / Maven)
+* **Feedback & Anmerkungen:**
+  * [Notizen aus der gemeinsamen Vorführung hier eintragen]
+
+---
+
+## 2. Retrospektive (Sprint 2)
+
+### Überprüfung der Vereinbarungen aus Sprint 1 (Definition of Done & Arbeitsweise)
+* **Arbeit über eigene Branches + Pull Requests (nicht direkt auf `main`):**
+  * [Status eintragen: z. B. Größtenteils eingehalten / teilweise noch direkt gepusht]
+* **Code-Review durch mindestens eine weitere Person vor dem Merge:**
+  * [Status eintragen: z. B. Wurde umgesetzt / muss noch konsequenter gemacht werden]
+* **Kurz-Check-ins (Mo + Mi, 15 Min. via Discord/WhatsApp):**
+  * [Status eintragen: z. B. Abstimmung lief über WhatsApp, feste Termine sollten noch strikter eingehalten werden]
+* **Arbeitszeit in der eigenen Zeiterfassung eingetragen:**
+  * [Status eintragen: z. B. Ja, regelmäßig dokumentiert]
+
+### Reflexion Sprint 2
+* **Was lief gut?**
+  * Gute Fortschritte bei den klickbaren Frontend-Prototypen und der Seitenstruktur.
+  * Schnelle gegenseitige Hilfe bei technischen Fragen in der Gruppe.
+* **Was können wir verbessern?**
+  * Build- und Konfigurationsfehler im Backend (z. B. Java/Maven-Klassenstruktur) früher gemeinsam abfangen.
+  * Pull Requests rechtzeitig vor der Deadline erstellen, damit genug Zeit für Reviews bleibt.
+
+### Konkrete Vereinbarungen für Sprint 3 (mindestens 2)
+1. **Frühzeitige Pull Requests & Tests:** Jedes Teammitglied erstellt seinen Pull Request mindestens 24 Stunden vor Sprint-Ende, damit ein anderes Teammitglied den Code lokal testen und prüfen kann.
+2. **Klare Schnittstellen-Absprache (Frontend/Backend):** Bei technischen Blockaden (z. B. Build-Fehlern) wird sofort im Kurz-Check-in (Mo/Mi) oder in der Gruppe Bescheid gegeben, um Aufgaben rechtzeitig umzuverteilen.
+
+---
+
+## 3. Sprint 3 Planning
+* **Ziele für Sprint 3:**
+  * Anbindung der Frontend-Seiten an das Java-Backend (REST-APIs).
+  * Vervollständigung der Kernfunktionen und Behebung offener Bugs.
+* **Geplante Aufgaben (Issues) & Zuständigkeiten:**
+  * [Issue-Titel] – Zuständig: [Name]
+  * [Issue-Titel] – Zuständig: [Name]
