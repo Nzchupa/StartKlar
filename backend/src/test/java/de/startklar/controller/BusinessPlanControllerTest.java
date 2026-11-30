@@ -25,4 +25,9 @@ class BusinessPlanControllerTest {
         mvc.perform(post("/api/plans").contentType(MediaType.APPLICATION_JSON).content("{\"name\":\"\",\"industry\":\"HANDWERK\"}"))
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").exists());
     }
+    @Test
+    void missingPlanChapters() throws Exception {
+        mvc.perform(get("/api/plans/-1/chapters"))
+            .andExpect(status().isNotFound());
+    }
 }
