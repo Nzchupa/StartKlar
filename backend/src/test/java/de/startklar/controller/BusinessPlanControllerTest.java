@@ -40,4 +40,9 @@ class BusinessPlanControllerTest {
         mvc.perform(get("/api/plans/-1/costs"))
             .andExpect(status().isNotFound());
     }
+    @Test
+    void missingPlanEmployees() throws Exception {
+        mvc.perform(get("/api/plans/-1/employees"))
+            .andExpect(status().isNotFound());
+    }
 }
