@@ -52,7 +52,7 @@ select, textarea {
 }
 textarea { resize: vertical; }
 .form-group input::placeholder,
-.form-group textarea::placeholder { color: #94a3b8; }
+.form-group textarea::placeholder { color: var(--color-text-muted); }
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus,
@@ -86,12 +86,12 @@ input:focus, select:focus, textarea:focus {
   transform: translateY(-1px);
 }
 .btn-primary, .btn.btn-primary {
-  color: #fff;
+  color: var(--color-surface);
   background: var(--color-primary);
   border-color: var(--color-primary);
 }
 .btn-primary:hover, .btn.btn-primary:hover {
-  color: #fff;
+  color: var(--color-surface);
   background: var(--color-primary-hover);
 }
 .btn-secondary, .btn.btn-secondary {
@@ -101,11 +101,11 @@ input:focus, select:focus, textarea:focus {
 }
 .btn-secondary:hover, .btn.btn-secondary:hover { background: var(--color-surface-subtle); }
 .btn-success, .btn.btn-success {
-  color: #fff;
+  color: var(--color-surface);
   background: var(--color-success);
   border-color: var(--color-success);
 }
-.btn-success:hover, .btn.btn-success:hover { color: #fff; background: #166534; }
+.btn-success:hover, .btn.btn-success:hover { color: var(--color-surface); background: var(--color-success-hover); }
 
 .kpi-grid {
   display: grid;
@@ -127,7 +127,7 @@ input:focus, select:focus, textarea:focus {
   font-size: var(--font-size-small);
 }
 .kpi strong { display: block; font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.2; }
-.kpi.profit { background: var(--color-success-soft); border-color: #bbf7d0; }
+.kpi.profit { background: var(--color-success-soft); border-color: var(--color-success-border); }
 .kpi.profit strong { color: var(--color-success); }
 
 .backend-status { color: var(--color-text-muted); }
