@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StartKlar begleitet dich Schritt für Schritt bei der Erstellung deines Businessplans.">
     <title>StartKlar – Businessplantool</title>
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
@@ -10,84 +12,95 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
-    
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
+        <div class="container header-content">
             <a class="site-logo" href="index.html">StartKlar</a>
-            <nav class="main-nav">
+
+            <nav class="main-nav" aria-label="Hauptnavigation">
                 <a href="index.html" class="active">Startseite</a>
                 <a href="pages/unternehmensdaten.html">1. Unternehmensdaten</a>
                 <a href="pages/kosten-umsatz.html">2. Kosten & Umsatz</a>
                 <a href="pages/businessplan.html">3. Businessplan & Ergebnis</a>
             </nav>
-            <div class="main-nav">
-    <a href="pages/auth/registrierung.html">Registrieren</a>
-    <a href="pages/auth/login.html">Login</a>
-</div>
+
+            <nav class="auth-nav" aria-label="Benutzerkonto">
+                <a href="pages/auth/registrierung.html">Registrieren</a>
+                <a href="pages/auth/login.html">Login</a>
+            </nav>
         </div>
     </header>
 
-    
-<main class="site-main">
-    <section class="hero container">
-        <div class="hero-content">
-            <span class="hero-label">Dein Einstieg in die Selbstständigkeit</span>
+    <main class="site-main">
+        <section class="hero container">
+            <div class="hero-content">
+                <span class="hero-label">Dein Einstieg in die Selbstständigkeit</span>
 
-            <h1>Aus deiner Idee wird ein Plan.</h1>
+                <h1>Aus deiner Idee wird ein Plan.</h1>
 
+                <p class="lead">
+                    Plane deine Gründung einfach und verständlich.
+                    StartKlar begleitet dich Schritt für Schritt bei
+                    deinem Businessplan – ganz ohne komplizierte Excel-Tabellen.
+                </p>
+
+                <a href="pages/unternehmensdaten.html" class="btn-primary">
+                    Jetzt Businessplan erstellen &rarr;
+                </a>
+            </div>
+        </section>
+
+        <section class="container steps-section">
+            <h2>Dein Weg zum Businessplan</h2>
             <p class="lead">
-                Plane deine Gründung einfach und verständlich.
-                StartKlar begleitet dich Schritt für Schritt bei
-                deinem Businessplan – ganz ohne komplizierte Excel-Tabellen.
+                Vier einfache Schritte bringen dich deiner Gründung näher.
             </p>
 
-            <a href="pages/unternehmensdaten.html" class="btn-primary">
-                Jetzt Businessplan erstellen &rarr;
-            </a>
-        </div>
-    </section>
+            <div class="steps-grid">
+                <article class="card">
+                    <span class="step-number">01</span>
+                    <h3>Idee entwickeln</h3>
+                    <p>Beschreibe deine Geschäftsidee und dein Unternehmen.</p>
+                </article>
 
-    <section class="container steps-section">
-        <h2>Dein Weg zum Businessplan</h2>
-        <p class="lead">
-            Vier einfache Schritte bringen dich deiner Gründung näher.
-        </p>
+                <article class="card">
+                    <span class="step-number">02</span>
+                    <h3>Finanzen planen</h3>
+                    <p>Erfasse deine geplanten Kosten und Umsätze.</p>
+                </article>
 
-        <div class="steps-grid">
-            <article class="card">
-                <span class="step-number">01</span>
-                <h3>Idee entwickeln</h3>
-                <p>Beschreibe deine Geschäftsidee und dein Unternehmen.</p>
-            </article>
+                <article class="card">
+                    <span class="step-number">03</span>
+                    <h3>Alles verstehen</h3>
+                    <p>Nutze verständliche Hilfen und Erklärungen.</p>
+                </article>
 
-            <article class="card">
-                <span class="step-number">02</span>
-                <h3>Finanzen planen</h3>
-                <p>Erfasse deine geplanten Kosten und Umsätze.</p>
-            </article>
-
-            <article class="card">
-                <span class="step-number">03</span>
-                <h3>Alles verstehen</h3>
-                <p>Nutze verständliche Hilfen und Erklärungen.</p>
-            </article>
-
-            <article class="card">
-                <span class="step-number">04</span>
-                <h3>Ergebnis prüfen</h3>
-                <p>Behalte deine Planung und Ergebnisse im Blick.</p>
-            </article>
-        </div>
-    </section>
-</main>
-
+                <article class="card">
+                    <span class="step-number">04</span>
+                    <h3>Ergebnis prüfen</h3>
+                    <p>Behalte deine Planung und Ergebnisse im Blick.</p>
+                </article>
+            </div>
+        </section>
+    </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <span>Gruppe 5 · Hochschule Mittweida · WS 2026/27</span>
-            <span id="backend-status" class="backend-status">Klick-Prototyp (Vorschau)</span>
+        <div class="container footer-content">
+            <nav class="footer-links" aria-label="Rechtliche Informationen und Kontakt">
+                <a href="pages/impressum.html">Impressum</a>
+                <a href="pages/datenschutz.html">Datenschutzerklärung</a>
+                <a href="pages/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+                <a href="pages/kontakt.html">Kontakt</a>
+            </nav>
+
+            <p class="copyright">
+                &copy; 2026 StartKlar · Gruppe 5 · Hochschule Mittweida
+            </p>
+
+            <span id="backend-status" class="backend-status">
+                Klick-Prototyp (Vorschau)
+            </span>
         </div>
     </footer>
 </body>
