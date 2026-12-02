@@ -26,6 +26,38 @@ class BusinessPlanControllerTest {
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").exists());
     }
     @Test
+    void missingPlanChapters() throws Exception {
+        mvc.perform(get("/api/plans/-1/chapters"))
+            .andExpect(status().isNotFound());
+    }
+    @Test
+    void missingPlanFinances() throws Exception {
+        mvc.perform(get("/api/plans/-1/finances"))
+            .andExpect(status().isNotFound());
+    }
+    @Test
+    void missingPlanCosts() throws Exception {
+        mvc.perform(get("/api/plans/-1/costs"))
+            .andExpect(status().isNotFound());
+    }
+    @Test
+    void missingPlanEmployees() throws Exception {
+        mvc.perform(get("/api/plans/-1/employees"))
+            .andExpect(status().isNotFound());
+    }
+    @Test
+    void missingPlanRevenue() throws Exception {
+        mvc.perform(put("/api/plans/-1/revenue")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{}"))
+            .andExpect(status().isNotFound());
+    }
+    @Test
+    void missingPlan() throws Exception {
+        mvc.perform(get("/api/plans/-1"))
+            .andExpect(status().isNotFound());
+    }
+    @Test
     void saveAndLoadChapter() throws Exception {
         String response = mvc.perform(post("/api/plans")
             .contentType(MediaType.APPLICATION_JSON)
