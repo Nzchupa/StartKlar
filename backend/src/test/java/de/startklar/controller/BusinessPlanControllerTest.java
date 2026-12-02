@@ -56,6 +56,8 @@ class BusinessPlanControllerTest {
     void missingPlan() throws Exception {
         mvc.perform(get("/api/plans/-1"))
             .andExpect(status().isNotFound());
+    }
+    @Test
     void saveAndLoadChapter() throws Exception {
         String response = mvc.perform(post("/api/plans")
             .contentType(MediaType.APPLICATION_JSON)
