@@ -100,6 +100,13 @@ Vorlage ist `controller/StatusController.java` mit `dto/StatusResponse.java`.
 | Methode | Pfad | Beschreibung | Antwort |
 | --- | --- | --- | --- |
 | GET | `/api/status` | Prüft, ob das Backend läuft | `{"status":"ok","application":"StartKlar"}` |
+| GET | `/api/plans/{id}/chapters` | Lädt alle Kapitel eines Businessplans | Kapitelliste als JSON |
+| PUT | `/api/plans/{id}/chapters/{type}` | Speichert den Inhalt und Status eines Kapitels | Aktualisierter Businessplan als JSON |
+### Kapitel speichern und laden
+
+- Kapitelinhalte und Bearbeitungsstatus bleiben nach einem Neustart erhalten.
+- Das zuletzt bearbeitete Kapitel wird in `lastChapter` gespeichert.
+- Der Test `saveAndLoadChapter` prüft das Speichern und Laden eines Kapitels.
 
 ## Regeln
 

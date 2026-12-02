@@ -56,5 +56,24 @@ class BusinessPlanControllerTest {
     void missingPlan() throws Exception {
         mvc.perform(get("/api/plans/-1"))
             .andExpect(status().isNotFound());
+    void saveAndLoadChapter() throws Exception {
+        String response = mvc.perform(post("/api/plans")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"name\":\"Test Kapitel\",\"industry\":\"GASTRONOMIE\"}"))
+            .andExpect(status().isCreated())
+            .andReturn().getResponse().getContentAsString();
+
+        String id = com.jayway.jsonpath.JsonPath.read(response, "$.id").toString();
+
+        mvc.perform(put("/api/plans/" + id + "/chapters/MARKETING")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"content\":\"Test Kapitel 33\",\"completed\":true}"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.lastChapter").value("MARKETING"));
+
+        mvc.perform(get("/api/plans/" + id + "/chapters"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[?(@.type == 'MARKETING')].content").value("Test Kapitel 33"))
+            .andExpect(jsonPath("$[?(@.type == 'MARKETING')].completed").value(true));
     }
 }
