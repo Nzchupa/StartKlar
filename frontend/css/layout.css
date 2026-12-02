@@ -146,7 +146,8 @@ body {
 
 .steps-section > h2,
 .steps-section > .lead {
-    text-align: center;
+  text-align: center;
+  max-width: 100%;
 }
 
 .steps-grid {
