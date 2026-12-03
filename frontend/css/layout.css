@@ -103,3 +103,227 @@ body {
   .main-nav a { padding-inline: 0.7rem; }
   .site-main { padding-block: 2rem; }
 }
+
+/* Startseite – Hero-Bereich */
+.hero {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+}
+
+.hero-content {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-m);
+    margin-bottom: var(--space-m);
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+}
+
+.hero h1 {
+    margin-bottom: var(--space-m);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+}
+
+.hero .lead {
+    max-width: 650px;
+    margin: 0 auto var(--space-l);
+}
+
+/* Schritte zum Businessplan */
+.steps-section {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-2xl);
+}
+
+.steps-section > h2,
+.steps-section > .lead {
+  text-align: center;
+  max-width: 100%;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+}
+
+.step-number {
+    display: inline-block;
+    margin-bottom: var(--space-s);
+    color: var(--color-primary);
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+}
+
+/* Anpassung für kleinere Bildschirme */
+@media (max-width: 800px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: var(--space-xl);
+    }
+}
+
+/* Startseite – Header und Navigation */
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    flex-wrap: wrap;
+}
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.auth-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-nav a:hover {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+.auth-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-nav a:hover {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+/* Startseite – Footer */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.copyright {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* Anpassung für kleinere Bildschirme */
+@media (max-width: 760px) {
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .auth-nav {
+        width: 100%;
+    }
+
+    .footer-links {
+        gap: var(--space-s);
+    }
+}
+
+
+/* Startseite – Footer */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.copyright {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* Anpassung für kleinere Bildschirme */
+@media (max-width: 760px) {
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .auth-nav {
+        width: 100%;
+    }
+
+    .footer-links {
+        gap: var(--space-s);
+    }
+}
+
