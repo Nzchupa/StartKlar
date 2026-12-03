@@ -3,8 +3,8 @@
 **Projekt:** StartKlar – Businessplantool  
 **Gruppe:** 5  
 **Zeitraum:** 27.11.2026 – 10.12.2026  
-**Stand:** 20.11.2026  
-**Status:** Entwurf – wird im Sprint Planning am 26.11.2026 bestätigt
+**Stand:** 05.12.2026 
+**Status:** in Bearbeitung-Sprint-Ergebnisse werden laufend ergänzt
 
 ## 1. Sprint-Ziel
 
@@ -71,6 +71,18 @@ Vorgesehen sind:
 
 **Geplantes Ergebnis:** Eine verständliche und schrittweise Bedienung der Kapitel.
 
+### 4.3 Weitere umgesetzte Designarbeiten
+
+- Startseite gestaltet und überarbeitet
+- CSS-Designsystem mit zentralen Farbvariablen und verbesserten Kontrasten angepasst
+- Footer mit Links zu Impressum, Datenschutz, Nutzungsbedingungen und Kontakt ergänzt
+- Platzhalterseiten für die rechtlichen Informationen erstellt
+- Seiten „Mein Unternehmen“ und „Mein Profil“ erstellt und gestaltet
+- Profilseite um persönliche Daten, Passwortänderung und Kontobereich ergänzt
+- Mobile Darstellung der Profilseite angepasst und geprüft
+
+**Hinweis:** Speichern, Passwortänderung und Abmelden sind derzeit noch Platzhalter ohne Backend-Funktion.
+
 ## 5. Geplante Umsetzung und Zusammenarbeit
 
 Das Backend- und Frontend-Team arbeiten parallel.
@@ -99,20 +111,30 @@ Eine Aufgabe gilt erst als abgeschlossen, wenn:
 
 ## 7. Dokumentationsstatus
 
-Diese Dokumentation beschreibt den geplanten Ablauf und die Ziele von Sprint 2.
+Folgende Arbeiten wurden im bisherigen Verlauf von Sprint 2 umgesetzt:
 
-Die tatsächlichen Ergebnisse, getroffenen Entscheidungen, Testergebnisse und offenen Punkte werden während des Sprints ergänzt.
+- CSS-Designsystem mit zentralen Farbvariablen und Kontrastanpassungen überarbeitet
+- Startseite gestaltet und verbessert
+- Footer und rechtliche Platzhalterseiten erstellt
+- Seiten „Mein Unternehmen“ und „Mein Profil“ erstellt
+- Profilseite für die mobile Darstellung angepasst
+- Sprint-2-Dokumentation als Entwurf erstellt und auf GitHub gespeichert
 
-Nach Abschluss des Sprints wird die Dokumentation überprüft und mit dem Team abgestimmt.
+Die Änderungen wurden über den Branch `feature/youssef-design` bereitgestellt und in Pull Requests zur Prüfung eingereicht.
+
+Weitere Ergebnisse, Testergebnisse und Rückmeldungen werden bis zum Sprintabschluss ergänzt.
 
 ## 8. Offene Punkte
 
-Die folgenden Punkte werden im Sprint Planning am 26.11.2026 bestätigt:
+Folgende Punkte sind noch zu klären oder abzuschließen:
 
-- endgültige Aufgabenverteilung
-- geschätzte Aufwände
-- Abstimmung der API-Schnittstelle zwischen Frontend und Backend
-- Bestätigung des Sprint-Ziels und des Sprint-Umfangs
+- Kapitel-Seite mit Navigation und Hilfetexten umsetzen
+- Mobile Darstellung der weiteren Seiten prüfen
+- Rechtliche Platzhaltertexte mit dem Team abstimmen und vervollständigen
+- Profilfunktionen (Speichern, Passwortänderung und Abmelden) später an das Backend anbinden
+- Sprintplan aktualisieren
+- Dokumentation in Nextcloud hochladen
+- Ergebnisse aus Sprint Review und Retrospektive am 10.12.2026 ergänzen
 
 ## 9. Sprint Review und Retrospektive
 
