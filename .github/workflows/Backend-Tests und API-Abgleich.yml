@@ -1,0 +1,45 @@
+# Führt die Backend-Tests bei jedem Pull Request und jedem Push auf main aus.
+# Auch bei Änderungen an frontend/js/api.js, weil ApiJsContractTest prüft, ob api.js zum Backend passt.
+name: Backend-Tests und API-Abgleich
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/js/api.js"
+      - ".github/workflows/backend-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/js/api.js"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v5
+
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Eigener Schritt, damit im Pull Request sofort sichtbar ist,
+      # ob api.js (Frontend) und die Endpunkte im Backend zusammenpassen.
+      - name: API-Abgleich Frontend ↔ Backend (ApiJsContractTest)
+        run: ./mvnw -B test -Dtest=ApiJsContractTest
+
+      # Läuft auch, wenn der API-Abgleich fehlschlägt, damit alle Fehler auf einmal sichtbar sind.
+      - name: Übrige Backend-Tests
+        if: success() || failure()
+        run: ./mvnw -B test -Dtest='!ApiJsContractTest'
