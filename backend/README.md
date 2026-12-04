@@ -94,6 +94,8 @@ Vorlage ist `controller/StatusController.java` mit `dto/StatusResponse.java`.
    und `@RequestMapping("/api/plans")`.
 6. **Test** in `src/test/java/de/startklar/...` (Vorlage: `StatusControllerTest`).
 7. Endpunkt unten in die Tabelle eintragen, damit das Frontend-Team ihn kennt.
+8. Passende Funktion in `frontend/js/api.js` ergänzen. Der Test `ApiJsContractTest` prüft automatisch,
+   ob jeder Endpunkt eine Funktion in `api.js` hat und ob Pfade und JSON-Feldnamen übereinstimmen.
 
 ## Endpunkte
 
@@ -114,6 +116,8 @@ Vorlage ist `controller/StatusController.java` mit `dto/StatusResponse.java`.
 - Jede öffentliche Klasse und Methode bekommt JavaDoc (NFA-07).
 - Geldbeträge mit `BigDecimal`, nicht mit `double` (NFA-16).
 - Vor jedem Pull Request: `mvnw test` muss grün sein.
+- Endpunkt geändert oder umbenannt? Dann `frontend/js/api.js` im selben Pull Request anpassen,
+  sonst schlägt `ApiJsContractTest` fehl.
 - Code, der mit KI erstellt wurde, muss man selbst erklären können.
 
 ## Häufige Probleme
