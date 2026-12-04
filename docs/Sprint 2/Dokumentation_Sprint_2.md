@@ -15,6 +15,7 @@ Ein Nutzer soll einen Businessplan mit einer Branche anlegen können. Anschließ
 Außerdem sollen Mitarbeiter und Kosten eingetragen werden können. Die Anwendung soll Gewinn beziehungsweise Verlust berechnen und anzeigen. Die eingegebenen Daten sollen gespeichert werden und nach einem Neustart weiterhin verfügbar sein.
 
 Sprint 1 diente der Erarbeitung der Anforderungen, des MVP-Umfangs, des Projektgerüsts und des Klick-Entwurfs. In Sprint 2 soll daraus eine funktionsfähige Anwendung entstehen.
+Zusätzlich wird die Stakeholderanalyse erarbeitet und am 10.12.2026 vorgestellt.
 
 ## 2. Umfang des Sprints
 
