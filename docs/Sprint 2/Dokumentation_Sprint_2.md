@@ -143,3 +143,10 @@ Am 10.12.2026 soll der umgesetzte MVP im Sprint Review vorgestellt werden. Dabei
 Anschließend findet die Retrospektive statt. Das Team bespricht, was gut funktioniert hat, welche Schwierigkeiten aufgetreten sind und welche Verbesserungen für Sprint 3 vereinbart werden.
 
 Die konkreten Ergebnisse und Vereinbarungen werden nach dem Meeting in diesem Abschnitt ergänzt.
+## 10. Screenshots der Anwendung
+
+### Startseite
+![Startseite](screenshots/Startseite.png)
+
+### Profilseite
+![Profilseite](screenshots/Profilseite.png)
