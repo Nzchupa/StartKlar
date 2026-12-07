@@ -43,22 +43,22 @@ Beenden mit **Strg + C** im Terminal.
 
 ```
 backend/
-├── pom.xml                         Maven: Java-Version und Bibliotheken
-├── mvnw, mvnw.cmd, .mvn/           Maven Wrapper
+├── pom.xml
+├── mvnw, mvnw.cmd, .mvn/
 └── src/
     ├── main/
     │   ├── java/de/startklar/
-    │   │   ├── StartKlarApplication.java   Startklasse (main-Methode)
-    │   │   ├── controller/   Endpunkte /api/... für das Frontend
-    │   │   ├── service/      Geschäftslogik und Berechnungen
-    │   │   ├── repository/   Daten speichern und laden
-    │   │   ├── model/        fachliche Objekte (BusinessPlan, Chapter …)
-    │   │   ├── dto/          Daten, die als JSON hin- und hergehen
-    │   │   ├── config/       Spring-Konfiguration
-    │   │   └── exception/    eigene Ausnahmen, Fehlermeldungen
+    │   │   ├── StartKlarApplication.java
+    │   │   ├── controller/
+    │   │   ├── service/
+    │   │   ├── repository/
+    │   │   ├── model/
+    │   │   ├── dto/
+    │   │   ├── config/
+    │   │   └── exception/
     │   └── resources/
-    │       └── application.properties   Einstellungen (Port, Frontend-Ordner …)
-    └── test/java/de/startklar/          Tests, gleiche Paketstruktur wie main
+    │       └── application.properties
+    └── test/java/de/startklar/
 ```
 
 In jedem Paket liegt eine `package-info.java`. Dort steht, was in das Paket gehört,
@@ -103,12 +103,190 @@ Vorlage ist `controller/StatusController.java` mit `dto/StatusResponse.java`.
 | --- | --- | --- | --- |
 | GET | `/api/status` | Prüft, ob das Backend läuft | `{"status":"ok","application":"StartKlar"}` |
 | GET | `/api/plans/{id}/chapters` | Lädt alle Kapitel eines Businessplans | Kapitelliste als JSON |
-| PUT | `/api/plans/{id}/chapters/{type}` | Speichert den Inhalt und Status eines Kapitels | Aktualisierter Businessplan als JSON |
+| PUT | `/api/plans/{id}/chapters/{type}` | Speichert Inhalt und Status eines Kapitels | Aktualisierter Businessplan |
+| POST | `/api/auth/register` | Registriert einen Benutzer | 201 – Benutzerdaten |
+| POST | `/api/auth/login` | Meldet einen Benutzer an | 200 – Benutzerdaten |
+| POST | `/api/auth/logout` | Beendet die aktuelle Sitzung | 204 – Keine Antwortdaten |
+| GET | `/api/auth/me` | Liefert den angemeldeten Benutzer | 200 – Benutzerdaten |
+
 ### Kapitel speichern und laden
 
 - Kapitelinhalte und Bearbeitungsstatus bleiben nach einem Neustart erhalten.
 - Das zuletzt bearbeitete Kapitel wird in `lastChapter` gespeichert.
 - Der Test `saveAndLoadChapter` prüft das Speichern und Laden eines Kapitels.
+
+## Authentifizierung und Benutzerkonten
+
+Die Registrierung und Anmeldung erfolgen über die REST-Schnittstelle `/api/auth`.
+
+### Benutzermodell
+
+Ein Benutzer besitzt folgende Attribute:
+
+- `id`
+- `name`
+- `email` (eindeutig)
+- `passwordHash`
+- `role`
+- `status`
+- `createdAt`
+- `lastLoginAt`
+
+Verfügbare Rollen:
+
+- `USER`
+- `ADMIN`
+
+Verfügbare Kontostatus:
+
+- `ACTIVE`
+- `LOCKED`
+
+Neu registrierte Benutzer erhalten standardmäßig die Rolle `USER`
+und den Status `ACTIVE`.
+
+### Registrierung
+
+**POST `/api/auth/register`**
+
+```json
+{
+  "name": "Max Mustermann",
+  "email": "max@example.de",
+  "password": "Test1234!"
+}
+```
+
+Erfolgreiche Antwort: `201 Created`
+
+```json
+{
+  "id": 1,
+  "name": "Max Mustermann",
+  "email": "max@example.de",
+  "role": "USER"
+}
+```
+
+Die Registrierung startet keine automatische Anmeldung.
+
+### Anmeldung
+
+**POST `/api/auth/login`**
+
+```json
+{
+  "email": "max@example.de",
+  "password": "Test1234!"
+}
+```
+
+Bei erfolgreicher Anmeldung wird eine HTTP-Session erstellt.
+Die Antwort enthält die Benutzerdaten ohne Passwort oder Passwort-Hash.
+
+### Aktueller Benutzer
+
+**GET `/api/auth/me`**
+
+Liefert die Daten des aktuell angemeldeten Benutzers einschließlich seiner Rolle.
+
+Ohne gültige Anmeldung wird `401 Unauthorized` zurückgegeben.
+
+### Abmeldung
+
+**POST `/api/auth/logout`**
+
+Die aktuelle HTTP-Session wird beendet.
+
+Erfolgreiche Antwort: `204 No Content`.
+
+### Passwortsicherheit
+
+- Passwörter werden mit BCrypt gehasht.
+- Passwörter werden nicht im Klartext in der Datenbank gespeichert.
+- Passwörter und Passwort-Hashes werden nicht über die Authentifizierungsendpunkte zurückgegeben.
+- Das Passwort muss mindestens acht Zeichen enthalten.
+- BCrypt-Passwörter dürfen maximal 72 UTF-8-Bytes enthalten.
+- Gesperrte Benutzer können sich nicht anmelden.
+- Bei erfolgreicher Anmeldung wird eine neue Session erstellt.
+
+### Fehlermeldungen
+
+Fehlermeldungen werden über den `GlobalExceptionHandler`
+im JSON-Format zurückgegeben.
+
+| HTTP-Status | Bedeutung |
+| --- | --- |
+| 400 Bad Request | Ungültige oder fehlende Eingaben |
+| 401 Unauthorized | Falsche Anmeldedaten oder keine Anmeldung |
+| 403 Forbidden | Benutzerkonto gesperrt |
+| 409 Conflict | E-Mail-Adresse bereits registriert |
+
+Beispiel:
+
+```json
+{
+  "message": "E-Mail oder Passwort falsch"
+}
+```
+
+Weitere Fehlermeldungen:
+
+- `E-Mail ist bereits registriert`
+- `Dieses Konto ist gesperrt.`
+- `Nicht angemeldet.`
+
+## Demo-Benutzer
+
+Beim Start der Anwendung wird automatisch ein Demo-Benutzer erstellt,
+sofern die E-Mail-Adresse noch nicht registriert ist.
+
+| Feld | Wert |
+| --- | --- |
+| Name | Demo User |
+| E-Mail | demo@startklar.de |
+| Passwort | Demo1234! |
+| Rolle | USER |
+| Status | ACTIVE |
+
+Der Demo-Benutzer ist ausschließlich für Entwicklungs- und Testzwecke vorgesehen.
+
+Bei einem Neustart wird kein zweites Konto mit derselben E-Mail-Adresse angelegt.
+
+Vor einem produktiven Einsatz muss die automatische Erstellung
+des Demo-Benutzers deaktiviert werden.
+
+## Frontend-Anbindung
+
+Die Authentifizierung kann über `frontend/js/api.js` verwendet werden.
+
+```javascript
+await Api.register(name, email, password);
+await Api.login(email, password);
+await Api.getCurrentUser();
+await Api.logout();
+```
+
+Alle Anfragen verwenden die bestehende Funktion `Api.request()`.
+
+## Authentifizierungstests
+
+Die Klasse `AuthControllerTest` prüft folgende Funktionen:
+
+- `registerUser` – erfolgreiche Registrierung
+- `duplicateEmail` – bereits registrierte E-Mail-Adresse
+- `loginSuccess` – erfolgreiche Anmeldung
+- `loginWrongPassword` – falsches Passwort
+- `currentUserWithoutLogin` – Zugriff ohne Anmeldung
+- `sessionAndLogout` – Sitzung und Abmeldung
+- `invalidRegistration` – ungültige Registrierungsdaten
+- `loginLockedUser` – gesperrtes Benutzerkonto
+
+Tests ausführen:
+
+```powershell
+.\mvnw.cmd test
+```
 
 ## Regeln
 
@@ -129,3 +307,6 @@ Vorlage ist `controller/StatusController.java` mit `dto/StatusResponse.java`.
 | `JAVA_HOME not found` | `JAVA_HOME` auf den JDK-21-Ordner setzen und das Terminal neu öffnen. |
 | `./mvnw: Permission denied` (macOS/Linux) | einmal `chmod +x mvnw` ausführen. |
 | Startseite zeigt Fehler 404 | Backend im Ordner `backend` oder im Projekt-Hauptordner starten, nicht woanders. |
+| `401 Unauthorized` | Benutzer muss sich zuerst anmelden. |
+| `403 Forbidden` | Das Benutzerkonto ist gesperrt. |
+| `409 Conflict` | Die E-Mail-Adresse ist bereits registriert. |
