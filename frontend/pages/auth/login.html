@@ -40,8 +40,25 @@
                 <a href="registrierung.html">Jetzt registrieren</a>
             </p>
 
+            <!--
+              Demo-Anmeldung für den Admin-Bereich (@author Nazar Chuprii)
+              Vorübergehend, bis die echte Anmeldung (Issue #71) fertig ist.
+              Wird nur angezeigt, wenn js/admin-api.js im Demo-Modus läuft.
+              Danach diesen Block und die vier Skripte am Ende der Seite entfernen.
+            -->
+            <p data-demo-only hidden>
+                <button type="button" class="btn-secondary" id="demo-login-button">Als Admin anmelden (Demo)</button>
+            </p>
+            <p data-demo-error hidden></p>
+
             <p><a href="../../index.html">Zurück zur Startseite</a></p>
         </div>
     </main>
+
+    <!-- Nur für die Demo-Anmeldung als Admin (siehe Kommentar oben) -->
+    <script src="/js/api.js" defer></script>
+    <script src="/js/admin-demo-data.js" defer></script>
+    <script src="/js/admin-api.js" defer></script>
+    <script src="/js/pages/admin-demo-login.js" defer></script>
 </body>
 </html>
