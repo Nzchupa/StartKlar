@@ -14,17 +14,24 @@
  *            Änderungen bleiben bis zum Schließen des Browser-Tabs erhalten.
  *            Die Regeln (eigene Rolle nicht änderbar, letzter Admin bleibt …)
  *            sind dort genauso umgesetzt, wie sie später im Backend gelten.
- *   "api"  – echte Anfragen an das Backend über Api.request() aus api.js.
+ *   "api"  – echte Anfragen an das Backend über die Funktionen aus api.js.
  *
- * Umschalten: nur die Konstante ADMIN_API_MODE unten ändern.
+ * Umschalten:
+ *   - dauerhaft: die Konstante ADMIN_API_MODE unten ändern
+ *   - zum Ausprobieren: /pages/admin.html?modus=api bzw. ?modus=demo aufrufen
+ *     (gilt bis zum Schließen des Tabs, siehe resolveMode())
+ *
+ * Stand des Backends (06.12.2026): umgesetzt sind Anmeldung (/api/auth/...),
+ * Benutzer, Rollen, Statistiken und Audit-Protokoll (/api/admin/...).
+ * Support, Feedback sowie Branchen und Hilfetexte folgen – im Modus "api"
+ * zeigen diese Bereiche bis dahin den Hinweis "noch nicht umgesetzt".
  *
  * ---------------------------------------------------------------------------
- * Warum nicht direkt in api.js?
+ * Verhältnis zu api.js
  * ---------------------------------------------------------------------------
- * Die Endpunkte /api/admin/... gibt es im Backend noch nicht. Der Test
- * ApiJsContractTest prüft, dass jeder Aufruf in api.js einen echten Endpunkt hat,
- * und würde sonst fehlschlagen. Sobald die Endpunkte existieren, werden die
- * Funktionen aus dem Abschnitt "api" nach api.js verschoben (Anleitung: frontend/ADMIN.md).
+ * Im Modus "api" ruft AdminApi nur Funktionen aus api.js auf (Api.getAdminUsers …).
+ * Dort stehen nur Endpunkte, die es im Backend wirklich gibt – das prüft
+ * ApiJsContractTest. Für noch fehlende Endpunkte wirft AdminApi einen Fehler 501.
  *
  * ---------------------------------------------------------------------------
  * Fehler
@@ -108,12 +115,34 @@
  * @property {string} action             kurze Beschreibung ohne sensible Daten (NFA-22)
  */
 
-/** Modus des Admin-Bereichs: "demo" (ohne Backend) oder "api" (echtes Backend). */
+/** Standard-Modus des Admin-Bereichs: "demo" (ohne Backend) oder "api" (echtes Backend). */
 const ADMIN_API_MODE = "demo";
+
+/**
+ * Ermittelt den Modus: ?modus=api oder ?modus=demo in der Adresse hat Vorrang
+ * und wird für diesen Tab gemerkt; sonst gilt ADMIN_API_MODE.
+ */
+function resolveAdminMode() {
+    const KEY = "startklar.adminMode";
+    try {
+        const fromUrl = new URLSearchParams(window.location.search).get("modus");
+        if (fromUrl === "api" || fromUrl === "demo") {
+            sessionStorage.setItem(KEY, fromUrl);
+            return fromUrl;
+        }
+        const saved = sessionStorage.getItem(KEY);
+        if (saved === "api" || saved === "demo") {
+            return saved;
+        }
+    } catch (error) {
+        // sessionStorage gesperrt: Standard verwenden
+    }
+    return ADMIN_API_MODE;
+}
 
 const AdminApi = {
 
-    mode: ADMIN_API_MODE,
+    mode: resolveAdminMode(),
 
     /** true, wenn mit Beispieldaten gearbeitet wird. */
     isDemo() {
@@ -134,7 +163,7 @@ const AdminApi = {
             return this.demo(() => AdminDemo.currentUser());
         }
         try {
-            return await Api.request("GET", "/auth/me");
+            return await Api.getCurrentUser();
         } catch (error) {
             if (error.status === 401) {
                 return null;
@@ -151,7 +180,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.logout());
         }
-        return Api.request("POST", "/auth/logout");
+        return Api.logout();
     },
 
     // ---------------------------------------------------------------
@@ -168,7 +197,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.stats(range));
         }
-        return Api.request("GET", "/admin/stats" + this.query({ range }));
+        return Api.getAdminStats(range);
     },
 
     // ---------------------------------------------------------------
@@ -185,7 +214,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.users(filter));
         }
-        return Api.request("GET", "/admin/users" + this.query(filter));
+        return Api.getAdminUsers(filter);
     },
 
     /**
@@ -199,7 +228,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.setUserStatus(userId, status));
         }
-        return Api.request("PUT", `/admin/users/${Api.id(userId)}/status`, { status });
+        return Api.setAdminUserStatus(userId, status);
     },
 
     /**
@@ -214,7 +243,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.setUserRole(userId, role));
         }
-        return Api.request("PUT", `/admin/users/${Api.id(userId)}/role`, { role });
+        return Api.setAdminUserRole(userId, role);
     },
 
     /**
@@ -226,7 +255,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.deleteUser(userId));
         }
-        return Api.request("DELETE", `/admin/users/${Api.id(userId)}`);
+        return Api.deleteAdminUser(userId);
     },
 
     // ---------------------------------------------------------------
@@ -243,7 +272,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.tickets(status));
         }
-        return Api.request("GET", "/admin/support" + this.query({ status }));
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     /**
@@ -257,7 +286,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.replyToTicket(ticketId, text));
         }
-        return Api.request("POST", `/admin/support/${Api.id(ticketId)}/reply`, { text });
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     /**
@@ -271,7 +300,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.setTicketStatus(ticketId, status));
         }
-        return Api.request("PUT", `/admin/support/${Api.id(ticketId)}/status`, { status });
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     // ---------------------------------------------------------------
@@ -288,7 +317,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.feedback());
         }
-        return Api.request("GET", "/admin/feedback");
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     /**
@@ -302,7 +331,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.setFeedbackStatus(feedbackId, status));
         }
-        return Api.request("PUT", `/admin/feedback/${Api.id(feedbackId)}/status`, { status });
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     // ---------------------------------------------------------------
@@ -318,7 +347,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.industries());
         }
-        return Api.request("GET", "/admin/industries");
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     /**
@@ -332,7 +361,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.updateIndustry(value, data));
         }
-        return Api.request("PUT", `/admin/industries/${Api.id(value)}`, data);
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     /**
@@ -344,7 +373,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.chapters());
         }
-        return Api.request("GET", "/admin/chapters");
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     /**
@@ -358,7 +387,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.updateChapter(type, data));
         }
-        return Api.request("PUT", `/admin/chapters/${Api.id(type)}`, data);
+        return this.notYetAvailable();  // TODO: Endpunkt im Backend umsetzen, dann Funktion in api.js ergänzen
     },
 
     // ---------------------------------------------------------------
@@ -375,7 +404,7 @@ const AdminApi = {
         if (this.isDemo()) {
             return this.demo(() => AdminDemo.audit(filter));
         }
-        return Api.request("GET", "/admin/audit" + this.query(filter));
+        return Api.getAdminAudit(filter);
     },
 
     // ---------------------------------------------------------------
@@ -383,15 +412,13 @@ const AdminApi = {
     // ---------------------------------------------------------------
 
     /**
-     * Baut aus einem Objekt einen Query-String; leere Werte werden weggelassen.
-     * { search: "lena", role: "" }  ->  "?search=lena"
-     * @param {Object<string, string|undefined>} params
+     * Für Bereiche, deren Endpunkte im Backend noch fehlen: Fehler im gleichen Format wie api.js.
+     * Die Seite zeigt die Meldung im jeweiligen Bereich an.
      */
-    query(params) {
-        const parts = Object.entries(params)
-            .filter(([, value]) => value !== undefined && value !== null && value !== "")
-            .map(([key, value]) => encodeURIComponent(key) + "=" + encodeURIComponent(value));
-        return parts.length ? "?" + parts.join("&") : "";
+    async notYetAvailable() {
+        const error = new Error("Dieser Bereich ist im Backend noch nicht umgesetzt. Zum Ausprobieren den Demo-Modus verwenden (?modus=demo).");
+        error.status = 501;
+        throw error;
     },
 
     /**

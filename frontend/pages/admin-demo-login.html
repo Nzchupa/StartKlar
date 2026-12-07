@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
-  admin-demo-login.html – vorübergehende Demo-Anmeldung für den Admin-Bereich
+  admin-demo-login.html – vorübergehende Anmeldung für den Admin-Bereich
 
   @author Nazar Chuprii
 
-  Solange es noch keine echte Anmeldung gibt (Issue #71), kann man sich hier mit
-  einem Klick als Demo-Admin anmelden. Es werden keine Passwörter abgefragt oder gespeichert.
+  Demo-Modus:  Anmeldung als Demo-Admin mit einem Klick (kein Passwort, kein Backend).
+  Modus "api": Formular mit E-Mail und Passwort, angemeldet wird über das Backend (/api/auth/login).
+               Nur Konten mit der Rolle Admin kommen weiter.
 
-  Funktioniert nur im Demo-Modus (ADMIN_API_MODE = "demo" in js/admin-api.js).
-  Sobald Login und Admin-Endpunkte fertig sind, wird diese Seite gelöscht (siehe frontend/ADMIN.md).
+  Sobald pages/auth/login.html ans Backend angebunden ist (#72), wird diese Seite gelöscht (siehe frontend/ADMIN.md).
 -->
 <html lang="de">
 <head>
@@ -34,9 +34,12 @@
     <main class="site-main">
         <div class="container">
             <div class="admin-card admin-demo-login">
-                <span class="admin-role-badge">Demo</span>
-                <h1>Admin-Bereich ansehen</h1>
-                <p class="admin-muted">
+                <span class="admin-role-badge" data-demo-only hidden>Demo</span>
+                <h1>Anmeldung Admin-Bereich</h1>
+                <p class="admin-muted" data-demo-off hidden>
+                    Melde dich mit einem Konto an, das die Rolle Admin hat.
+                </p>
+                <p class="admin-muted" data-demo-only hidden>
                     Die Anmeldung ist noch in Arbeit. Bis dahin kannst du den Admin-Bereich ohne Backend
                     ausprobieren. Er startet leer; über „Beispieldaten laden“ werden Benutzer, Anfragen und
                     Feedback zum Testen eingefügt. Es wird kein Passwort benötigt und nichts an ein Backend gesendet.
@@ -50,11 +53,19 @@
                     <p class="admin-muted admin-small">Angemeldet wird das Demo-Konto „Nazar Chuprii“ mit der Rolle Admin.</p>
                 </div>
 
-                <!-- Wird angezeigt, wenn admin-api.js auf das echte Backend umgestellt ist -->
-                <div data-demo-off hidden>
-                    <p class="admin-warning-box">Der Demo-Modus ist ausgeschaltet. Bitte über die normale Anmeldung einloggen.</p>
-                    <a class="admin-btn admin-btn--primary" href="/pages/auth/login.html">Zur Anmeldung</a>
-                </div>
+                <!-- Wird im Modus "api" angezeigt: echte Anmeldung über das Backend -->
+                <form class="admin-form admin-login-form" id="admin-login-form" data-demo-off hidden novalidate>
+                    <div>
+                        <label for="admin-login-email">E-Mail-Adresse</label>
+                        <input type="text" id="admin-login-email" autocomplete="username" required>
+                    </div>
+                    <div>
+                        <label for="admin-login-password">Passwort</label>
+                        <input type="password" id="admin-login-password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="admin-btn admin-btn--primary admin-btn--large">Als Admin anmelden</button>
+                    <p class="admin-muted admin-small">Den ersten Admin legt das Backend beim Start an (Umgebungsvariablen STARTKLAR_ADMIN_EMAIL und STARTKLAR_ADMIN_PASSWORD).</p>
+                </form>
 
                 <p class="admin-error" data-demo-error role="alert" hidden></p>
             </div>

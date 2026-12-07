@@ -559,6 +559,8 @@
 
 .admin-demo-login { max-width: 34rem; margin-inline: auto; display: grid; gap: var(--space-m); justify-items: start; }
 .admin-demo-login h1 { margin: 0; }
+.admin-login-form { width: 100%; }
+.admin-login-form input { width: 100%; }
 
 /* =====================================================================
    Kleinere Bildschirme (NFA-12)

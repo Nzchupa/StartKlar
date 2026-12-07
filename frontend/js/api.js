@@ -200,6 +200,50 @@ const Api = {
     },
 
     // ---------------------------------------------------------------
+    // Admin-Bereich (@author Nazar Chuprii) – nur für Admins (NFA-20)
+    // Formate der Antworten: siehe Typen in admin-api.js und frontend/ADMIN.md
+    // ---------------------------------------------------------------
+
+    /**
+     * Konten mit optionaler Suche und Filtern.
+     * @param {{search?: string, role?: string, status?: string}} [filter]
+     */
+    async getAdminUsers(filter = {}) {
+        return this.request("GET", "/admin/users" + this.query(filter));
+    },
+
+    /** Konto sperren ("LOCKED") oder entsperren ("ACTIVE"). */
+    async setAdminUserStatus(userId, status) {
+        return this.request("PUT",
+            `/admin/users/${this.id(userId)}/status`, { status });
+    },
+
+    /** Rolle eines Kontos ändern ("USER" oder "ADMIN"). */
+    async setAdminUserRole(userId, role) {
+        return this.request("PUT",
+            `/admin/users/${this.id(userId)}/role`, { role });
+    },
+
+    /** Konto endgültig löschen (Antwort ohne Inhalt). */
+    async deleteAdminUser(userId) {
+        return this.request("DELETE",
+            `/admin/users/${this.id(userId)}`);
+    },
+
+    /** Zusammengefasste Statistik; range = "7", "30" oder "12m". */
+    async getAdminStats(range) {
+        return this.request("GET", "/admin/stats" + this.query({ range }));
+    },
+
+    /**
+     * Audit-Protokoll, neueste Einträge zuerst.
+     * @param {{search?: string, area?: string}} [filter]
+     */
+    async getAdminAudit(filter = {}) {
+        return this.request("GET", "/admin/audit" + this.query(filter));
+    },
+
+    // ---------------------------------------------------------------
     // Hilfsfunktionen
     // ---------------------------------------------------------------
 
@@ -209,6 +253,18 @@ const Api = {
      */
     id(value) {
         return encodeURIComponent(String(value));
+    },
+
+    /**
+     * Baut einen Query-String; leere Werte werden weggelassen.
+     * { search: "lena", role: "" }  ->  "?search=lena"
+     * @param {Object<string, string|undefined>} params
+     */
+    query(params) {
+        const parts = Object.entries(params)
+            .filter(([, value]) => value !== undefined && value !== null && value !== "")
+            .map(([key, value]) => encodeURIComponent(key) + "=" + encodeURIComponent(value));
+        return parts.length ? "?" + parts.join("&") : "";
     },
 
     /**
