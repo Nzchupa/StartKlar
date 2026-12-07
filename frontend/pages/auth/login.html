@@ -22,7 +22,8 @@
             <h1>Willkommen zurück</h1>
             <p>Melden Sie sich an, um Ihren Businessplan weiterzuführen.</p>
 
-            <form>
+            <!-- Anmeldung über das Backend: js/pages/login.js (Admins kommen direkt in den Admin-Bereich) -->
+            <form id="login-form" novalidate>
                 <p>
                     <label for="email">E-Mail-Adresse</label><br>
                     <input type="email" id="email" name="email" required>
@@ -34,6 +35,7 @@
                 </p>
 
                 <button type="submit">Login</button>
+                <p id="login-error" role="alert" hidden></p>
             </form>
 
             <p>Noch kein Konto?
@@ -42,9 +44,10 @@
 
             <!--
               Demo-Anmeldung für den Admin-Bereich (@author Nazar Chuprii)
-              Vorübergehend, bis die echte Anmeldung (Issue #71) fertig ist.
+              Meldet ohne Backend einen Demo-Admin an (Beispieldaten im Browser).
               Wird nur angezeigt, wenn js/admin-api.js im Demo-Modus läuft.
-              Danach diesen Block und die vier Skripte am Ende der Seite entfernen.
+              Wenn der Demo-Modus entfernt wird: diesen Block sowie admin-demo-data.js,
+              admin-api.js und admin-demo-login.js unten entfernen.
             -->
             <p data-demo-only hidden>
                 <button type="button" class="btn-secondary" id="demo-login-button">Als Admin anmelden (Demo)</button>
@@ -55,8 +58,9 @@
         </div>
     </main>
 
-    <!-- Nur für die Demo-Anmeldung als Admin (siehe Kommentar oben) -->
     <script src="/js/api.js" defer></script>
+    <script src="/js/pages/login.js" defer></script>
+    <!-- Nur für die Demo-Anmeldung als Admin (siehe Kommentar oben) -->
     <script src="/js/admin-demo-data.js" defer></script>
     <script src="/js/admin-api.js" defer></script>
     <script src="/js/pages/admin-demo-login.js" defer></script>
