@@ -333,4 +333,14 @@ Regeln: eigenes Konto nicht sperren/löschen, eigene Rolle nicht ändern (400); 
 STARTKLAR_ADMIN_EMAIL=admin@startklar.de STARTKLAR_ADMIN_PASSWORD='Admin1234!' ./mvnw spring-boot:run
 ```
 
+PowerShell (Variablen gelten, solange das Fenster offen ist):
+
+```powershell
+$env:STARTKLAR_ADMIN_EMAIL = "admin@startklar.de"
+$env:STARTKLAR_ADMIN_PASSWORD = "Admin1234!"
+.\mvnw.cmd spring-boot:run
+```
+
+Das Passwort braucht mindestens 8 Zeichen. Gibt es das Konto schon, wird es beim Start zum Admin gemacht. Danach kann man sich unter `/pages/auth/login.html` anmelden und landet direkt im Admin-Bereich.
+
 Frontend, Datenformate und geplante Endpunkte (Support, Feedback, Inhalte): [frontend/ADMIN.md](../frontend/ADMIN.md).
