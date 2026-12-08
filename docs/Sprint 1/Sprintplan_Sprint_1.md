@@ -1,11 +1,11 @@
 # Sprintplan – Sprint 1
 
-**StartKlar – Businessplantool** · Gruppe 5 · Stand: 14.11.2026 · Entwurf, wird im Sprint Planning bestätigt
+**StartKlar – Businessplantool** · Gruppe 5 · Stand: 26.11.2026 · Sprint abgeschlossen
 
 | | |
 | --- | --- |
 | **Zeitraum** | Fr 13.11.2026 – Do 26.11.2026 (2 Wochen) |
-| **Sprint Planning** | Vorschlag: noch keine  |
+| **Sprint Planning** | 15.11.2026 |
 | **Sprint Review & Retrospektive** |Do 19.11.2026 Grupencoacing; Do 26.11.2026 nach dem Gruppencoaching |
 | **Board** | GitHub Issues, Milestone „Sprint 1“ |
 
@@ -13,7 +13,7 @@
 
 ## 1. Sprint-Ziel
 
-> **Am 19.11. stellen wir einen vollständigen, priorisierten Anforderungskatalog mit Use-Case-Diagramm vor. Bis 26.11. ist der MVP-Umfang mit dem Stakeholder abgestimmt und wir zeigen einen ersten Prototyp (Klick-Entwurf + lauffähiges Projektgerüst).**
+> **Im ersten Sprint wurden die Anforderungen an StartKlar gesammelt und strukturiert. Die Benutzerrollen und Use Cases wurden ausgearbeitet und ein UML-Use-Case-Diagramm erstellt. Außerdem wurden der MVP-Umfang festgelegt, die technischen Grundlagen vorbereitet und erste Designentwürfe sowie ein klickbarer Prototyp für die MVP-Vorstellung erarbeitet.**
 
 Die drei Fragen des Sprint Plannings (VL3):
 
@@ -27,14 +27,14 @@ Die drei Fragen des Sprint Plannings (VL3):
 
 | Datum | Was |
 | --- | --- |
-| --- | Sprint Planning: Plan bestätigen, Aufgaben verteilen |
+| 15.11.2026 | Sprint Planning durchgeführt |
 | Di 17.11. | **Teamfrist:** Anforderungskatalog v0.1 und Use-Case-Diagramm fertig |
 | Mi 18.11. | Präsentation fertig, Probedurchlauf, Upload in Nextcloud |
-| **Do 19.11.** | **Präsentation Anforderungsanalyse (10–15 Min.)** |
+| 19.11.2026 | Präsentation der Anforderungsanalyse durchgeführt |
 | 19.–26.11. | Verhandlung mit dem Stakeholder (10–15 Min., Termin früh anfragen!) |
 | Di 24.11. | Projektgerüst und Wireframes fertig |
 | Mi 25.11. | MVP-Präsentation fertig, Upload in Nextcloud |
-| **Do 26.11.** | **Vorstellung MVP** · danach Review, Retrospektive, Planning Sprint 2 |
+| 26.11.2026 | MVP vorgestellt; anschließend Sprint Review, Retrospektive und Planung von Sprint 2 |
 
 
 
@@ -44,7 +44,7 @@ Die drei Fragen des Sprint Plannings (VL3):
 
 Priorität nach MoSCoW: **M** = Must, **S** = Should, **C** = Could. Aufwand = geschätzte Gesamtstunden. „Vorschlag“ ist nur ein Vorschlag – jede/r darf sich Aufgaben selbst nehmen.
 
-| ID | Aufgabe | Ergebnis / Akzeptanzkriterium | Prio | Aufwand | Vorschlag | Fällig |
+| ID | Aufgabe | Ergebnis / Akzeptanzkriterium | Prio | Aufwand | Vorschlag | Fällig | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | S1-01 | Problemstellung, Zielsetzung, Zielgruppe finalisieren | Entwurf `Problemstellung_und_Zielgruppe.md` vom Team gelesen und freigegeben | M | 2 h | Nazar + Review alle | 16.11. |
 | S1-02 | Funktionale Anforderungen bereinigen und ergänzen | Akteur bei allen eingetragen, Aufgaben-/Checklisten-Funktion ergänzt, mind. 10 FA | M | 3 h | Maximilian | 17.11. |
@@ -58,6 +58,10 @@ Priorität nach MoSCoW: **M** = Must, **S** = Should, **C** = Could. Aufwand = g
 | S1-12 | MVP-Präsentation (26.11.) | Abgestimmter MVP-Umfang + Prototyp gezeigt, in Nextcloud | M | 4 h | alle | 25.11. |
 | S1-13 | Orga: Issues und README | Alle Aufgaben als Issues mit Milestone „Sprint 1“, README aktuell | M | 1 h | Nazar | 15.11. |
 | S1-14 | Sprint Review, Retrospektive, Planning Sprint 2 | Protokoll mit konkreten Vereinbarungen für Sprint 2 | M | 1,5 h p. P. | alle | 26.11. |
+
+### Ergebnis des Sprint Backlogs
+
+Die Sprint-1-Aufgaben wurden im GitHub-Milestone nachverfolgt. Die zugehörigen Issues sind überwiegend geschlossen. Die Dokumentation Sprint 1 (Issue #24) bleibt bis zur Fertigstellung und Ablage in Nextcloud offen.
 
 
 
