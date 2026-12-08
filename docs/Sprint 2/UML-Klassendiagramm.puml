@@ -1,0 +1,83 @@
+@startuml
+
+title StartKlar - UML-Klassendiagramm
+
+skinparam classAttributeIconSize 0
+hide methods
+
+class BusinessPlan <<Entity>> {
+    - id : Long
+    - name : String
+    - industry : Industry
+    - revenue : BigDecimal
+    - lastChapter : ChapterType
+    - chapters : List<Chapter>
+    - employees : List<Employee>
+    - costs : List<CostItem>
+}
+
+class Chapter <<Embeddable>> {
+    - type : ChapterType
+    - content : String
+    - completed : boolean
+}
+
+class Employee <<Embeddable>> {
+    - id : String
+    - position : String
+    - salary : BigDecimal
+}
+
+class CostItem <<Embeddable>> {
+    - id : String
+    - name : String
+    - amount : BigDecimal
+}
+
+enum Industry {
+    GASTRONOMIE
+    HANDWERK
+    DIENSTLEISTUNG
+    FREIBERUF
+    ONLINE_HANDEL
+}
+
+enum ChapterType {
+    BUSINESS_IDEA
+    MARKET_ANALYSIS
+    MARKETING
+    TEAM
+    FINANCE
+}
+
+class User <<Geplant>> {
+    - id : Long
+    - email : String
+    - passwordHash : String
+    - role : Role
+}
+
+enum Role <<Geplant>> {
+    GUEST
+    USER
+    ADMIN
+}
+
+BusinessPlan "1" *-- "0..*" Chapter
+BusinessPlan "1" *-- "0..*" Employee
+BusinessPlan "1" *-- "0..*" CostItem
+
+BusinessPlan --> Industry
+BusinessPlan --> ChapterType : lastChapter
+Chapter --> ChapterType : type
+
+User "1" -- "0..*" BusinessPlan : besitzt
+User --> Role
+
+note right of User
+    Geplantes Benutzermodell.
+    Attribute und ER-Modell
+    noch abzustimmen.
+end note
+
+@enduml

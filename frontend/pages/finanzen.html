@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzen - StartKlar</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="site-logo" href="/">StartKlar</a>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            <h1>Finanzen</h1>
+            <p>Verwalten Sie hier Ihre Mitarbeiter und Kosten für die Finanzplanung.</p>
+
+            <section>
+                <h2>Mitarbeiter</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Rolle</th>
+                            <th>Monatslohn (€)</th>
+                            <th>Aktionen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Beispiel Max</td>
+                            <td>Entwickler</td>
+                            <td>3.500</td>
+                            <td>
+                                <button type="button">Ändern</button>
+                                <button type="button">Löschen</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button">Mitarbeiter hinzufügen</button>
+            </section>
+
+            <section>
+                <h2>Kostenübersicht</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kostenart</th>
+                            <td>Betrag (€)</td>
+                            <td>Aktionen</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Miete & Nebenkosten</td>
+                            <td>1.200</td>
+                            <td>
+                                <button type="button">Ändern</button>
+                                <button type="button">Löschen</button>
+                            </str>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button">Kosten hinzufügen</button>
+            </section>
+
+            <section>
+                <h2>Finanzielle Zusammenfassung</h2>
+                <div>
+                    <p>Gesamtkosten: <span id="gesamtkosten">4.700 €</span></p>
+                    <p>Gesamtumsatz: <span id="gesamtumsatz">5.000 €</span></p>
+                    <p>Ergebnis: <span id="ergebnis" style="color: var(--color-success);">+300 €</span></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>Gruppe 5 · Hochschule Mittweida · WS 2026/27</span>
+        </div>
+    </footer>
+</body>
+</html>
