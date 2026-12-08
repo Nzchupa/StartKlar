@@ -34,7 +34,7 @@
   margin-bottom: var(--space-xs);
   color: var(--color-text);
   font-size: var(--font-size-small);
-  font-weight: 650;
+  font-weight: var(--font-weight-semibold);
 }
 .form-group input,
 .form-group select,
@@ -77,7 +77,7 @@ input:focus, select:focus, textarea:focus {
   padding: 0.7rem 1.15rem;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
   cursor: pointer;
   transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
@@ -126,7 +126,11 @@ input:focus, select:focus, textarea:focus {
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
 }
-.kpi strong { display: block; font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.2; }
+.kpi strong {
+  display: block;
+  font-size: var(--font-size-kpi);
+  line-height: var(--line-height-tight);
+}
 .kpi.profit { background: var(--color-success-soft); border-color: var(--color-success-border); }
 .kpi.profit strong { color: var(--color-success); }
 

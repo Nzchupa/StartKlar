@@ -151,3 +151,9 @@ Die konkreten Ergebnisse und Vereinbarungen werden nach dem Meeting in diesem Ab
 
 ### Profilseite
 ![Profilseite](screenshots/Profilseite.png)
+
+### Businessplan – Unternehmensprofil
+![Businessplan Unternehmensprofil](Screenshots/04_Businessplan_Unternehmensprofil.png)
+
+### Businessplan – Finanzergebnisse
+![Businessplan Finanzergebnisse](Screenshots/05_Businessplan_Finanzergebnisse.png)

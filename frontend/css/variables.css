@@ -40,6 +40,10 @@
   --font-size-h2: 1.5rem;
   --font-size-h3: 1.125rem;
   --line-height: 1.6;
+  --font-weight-semibold: 650;
+  --font-weight-bold: 700;
+  --font-size-kpi: clamp(1.25rem, 2.5vw, 1.75rem);
+  --line-height-tight: 1.2;
 
   /* Einheitliche Abstände */
   --space-2xs: 0.25rem;
