@@ -158,6 +158,7 @@ Status: erledigt · teilweise erledigt · nicht erledigt · steht noch an
 | Anforderungsdokument | `docs/Sprint 1/anforderungen/Anforderungen.md` (PR #80) | 0.3 | S2-Z7 | `S2-Z7_Anforderungsdokument_v0.3.docx` |
 | Benutzerrollen und Berechtigungen | `docs/Sprint 1/Benutzerrollen.md` (PR #80) | 0.2 | S2-Z7 | `S2-Z7_Benutzerrollen_v0.2.docx` |
 | Prototyp Admin-Bereich | `docs/Design/Admin-Prototyp.html` (PR #80) | 04.12. | S2-Z7 | `S2-Z7_Admin-Prototyp.html` |
+| Use-Case-Diagramm mit Gast, Nutzer und Admin | `docs/Sprint 2/Use-Case-Diagramm.puml/.png` | 0.2 | S2-Z7 | `S2-Z7_Use-Case-Diagramm_v0.2.png` |
 
 Noch nicht vorhanden: Präsentation Stakeholderanalyse (S2-12), Testprotokoll (S2-13), Protokoll Review und Retrospektive (S2-16).
 

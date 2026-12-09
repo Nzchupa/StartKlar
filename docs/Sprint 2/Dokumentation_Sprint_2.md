@@ -61,6 +61,7 @@ Von 16 geplanten Aufgaben sind 3 erledigt, 6 teilweise erledigt und 6 nicht erle
 - Neue Anforderungen FA-22 bis FA-33 und NFA-20 bis NFA-23 (Anforderungsdokument Version 0.3), Rechtematrix in den Benutzerrollen (Version 0.2).
 - Klickbarer Prototyp mit sechs Bereichen: Statistiken, Benutzer, Support, Feedback, Branchen & Hilfetexte, Audit-Protokoll.
 - Wichtige Entscheidungen: Admins sehen keine Inhalte von Businessplänen; weitere Admins ernennt nur ein bestehender Admin, der letzte Admin bleibt immer erhalten; kritische Aktionen nur nach Bestätigung.
+- Use-Case-Diagramm Version 0.2 mit den Akteuren Gast, Nutzer und Admin und den Use Cases FA-22 bis FA-33 (`Use-Case-Diagramm.puml/.png`).
 - Backend und Frontend des Admin-Bereichs sind im selben Pull Request vorbereitet.
 
 ---
