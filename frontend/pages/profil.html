@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verwalte deine persönlichen Daten bei StartKlar.">
+  <title>Mein Profil – StartKlar</title>
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="site-logo" href="../index.html">StartKlar</a>
+
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="unternehmen.html">Mein Unternehmen</a>
+      </nav>
+
+      <a class="profile-avatar" href="profil.html" aria-label="Mein Profil">
+  NC
+</a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="container company-overview">
+      <div class="company-heading">
+        <h1>Mein Profil</h1>
+        <p class="lead">
+          Verwalte deine persönlichen Daten und Kontoinformationen.
+        </p>
+      </div>
+
+      <section class="card">
+        <h2>Persönliche Daten</h2>
+
+        <form>
+          <div class="form-group">
+            <label for="vorname">Vorname</label>
+            <input type="text" id="vorname" name="vorname"
+                   placeholder="Vorname eingeben">
+          </div>
+
+          <div class="form-group">
+            <label for="nachname">Nachname</label>
+            <input type="text" id="nachname" name="nachname"
+                   placeholder="Nachname eingeben">
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-Mail-Adresse</label>
+            <input type="email" id="email" name="email"
+                   placeholder="name@beispiel.de">
+          </div>
+
+          <div class="form-group">
+            <label for="telefon">Telefonnummer</label>
+            <input type="tel" id="telefon" name="telefon"
+                   placeholder="Telefonnummer eingeben">
+          </div>
+
+          <button type="button" class="btn-primary">
+            Änderungen speichern
+          </button>
+        </form>
+      </section>
+            <section class="card">
+        <h2>Passwort ändern</h2>
+
+        <form>
+          <div class="form-group">
+            <label for="aktuelles-passwort">Aktuelles Passwort</label>
+            <input
+              type="password"
+              id="aktuelles-passwort"
+              name="aktuelles-passwort"
+              placeholder="Aktuelles Passwort eingeben"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="neues-passwort">Neues Passwort</label>
+            <input
+              type="password"
+              id="neues-passwort"
+              name="neues-passwort"
+              placeholder="Neues Passwort eingeben"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="passwort-wiederholen">Neues Passwort wiederholen</label>
+            <input
+              type="password"
+              id="passwort-wiederholen"
+              name="passwort-wiederholen"
+              placeholder="Neues Passwort wiederholen"
+            >
+          </div>
+
+          <button type="button" class="btn-primary">
+            Passwort ändern
+          </button>
+        </form>
+      </section>
+            <section class="card">
+        <h2>Konto</h2>
+        <p>Du kannst dich hier von deinem StartKlar-Konto abmelden.</p>
+
+        <a href="../index.html" class="btn-primary">
+          Abmelden
+        </a>
+      </section>
+
+      <p>
+        <a href="unternehmen.html">← Zurück zu Mein Unternehmen</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="copyright">
+        &copy; 2026 StartKlar · Gruppe 5 · Hochschule Mittweida
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
