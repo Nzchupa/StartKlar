@@ -1,7 +1,12 @@
 # Problemstellung, Zielsetzung und Zielgruppe
 
 **StartKlar – Businessplantool** · Gruppe 5 · Einführung in die Informatik I · Hochschule Mittweida · WS 2026/27
-Sprint 1 · Version 0.1 · Stand: 14.11.2026 · Entwurf zur Abstimmung im Team
+Sprint 1 · Version 1.0 · Stand: 16.11.2026 · vom Team übernommen · Aufgabe S1-01
+
+| Version | Datum | Änderung |
+| --- | --- | --- |
+| 0.1 | 14.11.2026 | Entwurf zur Abstimmung im Team |
+| 1.0 | 16.11.2026 | Vom Team gelesen und über PR #13 in `main` übernommen |
 
 > Dieses Dokument ist Teil der Anforderungsanalyse (Abgabe 19.11.2026) und dient später als Grundlage für Kapitel 1 „Problembeschreibung“ im Beleg.
 
@@ -115,3 +120,11 @@ einfache, geführte Bedienung · korrekte und nachvollziehbare Berechnungen · v
 3. Wie detailliert soll der Finanzplan sein – jährlich oder monatlich (Liquiditätsplan)?
 4. Für welche Branchen sollen Hinweise vorhanden sein (Anzahl, Auswahl)?
 5. Wie wichtig ist die Aufgaben-/Checklisten-Funktion aus der Aufgabenstellung im Vergleich zum Finanzplan?
+
+---
+
+## Korrekturen
+
+| Datum | Bearbeitet von | Änderung |
+| --- | --- | --- |
+| 09.12.2026 | Nazar Chuprii | Versionsangabe auf 1.0 gesetzt und Änderungshistorie ergänzt |
