@@ -116,7 +116,7 @@ Status: erledigt · teilweise erledigt · nicht erledigt · steht noch an
 
 | ID | Aufgabe | Ergebnis / Akzeptanzkriterium | Prio | Aufwand | Vorschlag | Fällig | Status | Nachweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| S2-11 | Stakeholderanalyse erarbeiten | Stakeholder identifiziert, Interessen und Einfluss bewertet (z. B. Einfluss-Interesse-Matrix), Maßnahmen je Stakeholder; Dokument in `docs/Sprint 2/` | M | 4 h | Nazar + Youssef | 08.12. | erledigt | Erste Fassung `docs/Stakeholder Analyse.docx` (Maximilian, 02.12.), überarbeitet als `docs/Sprint 2/Stakeholderanalyse.md` v1.0 (09.12.) |
+| S2-11 | Stakeholderanalyse erarbeiten | Stakeholder identifiziert, Interessen und Einfluss bewertet (z. B. Einfluss-Interesse-Matrix), Maßnahmen je Stakeholder; Dokument in `docs/Sprint 2/` | M | 4 h | Nazar + Maximilian | 08.12. | erledigt | Erste Fassung `docs/Stakeholder Analyse.docx` (Maximilian, 02.12.), überarbeitet als `docs/Sprint 2/Stakeholderanalyse.md` v1.0 (09.12.) |
 | S2-12 | Präsentation Stakeholderanalyse (10.12.) | Präsentation fertig, jede/r kennt seinen Teil, Probedurchlauf gemacht, in Nextcloud | M | 4 h | Maximilian + Nazar | 09.12. | nicht erledigt | Noch keine Präsentation im Repository |
 
 ### Qualität und Organisation
