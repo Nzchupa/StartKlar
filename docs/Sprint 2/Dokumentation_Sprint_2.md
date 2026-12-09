@@ -3,8 +3,8 @@
 **Projekt:** StartKlar – Businessplantool  
 **Gruppe:** 5  
 **Zeitraum:** 27.11.2026 – 10.12.2026  
-**Stand:** 05.12.2026 
-**Status:** in Bearbeitung-Sprint-Ergebnisse werden laufend ergänzt
+**Stand:** 09.12.2026  
+**Status:** in Bearbeitung – Sprint-Ergebnisse werden laufend ergänzt
 
 ## 1. Sprint-Ziel
 
@@ -110,18 +110,23 @@ Eine Aufgabe gilt erst als abgeschlossen, wenn:
 - die Arbeitszeit in der eigenen Zeiterfassung eingetragen wurde,
 - das zugehörige Issue geschlossen wurde.
 
-## 7. Dokumentationsstatus
+### 7. Dokumentationsstatus
 
 Folgende Arbeiten wurden im bisherigen Verlauf von Sprint 2 umgesetzt:
 
 - CSS-Designsystem mit zentralen Farbvariablen und Kontrastanpassungen überarbeitet
 - Startseite gestaltet und verbessert
-- Footer und rechtliche Platzhalterseiten erstellt
-- Seiten „Mein Unternehmen“ und „Mein Profil“ erstellt
+- Footer und Links zu den rechtlichen Informationsseiten ergänzt
+- Platzhalterseiten für Impressum und Nutzungsbedingungen erstellt
+- Seiten „Mein Unternehmen“ und „Mein Profil“ erstellt und gestaltet
 - Profilseite für die mobile Darstellung angepasst
-- Sprint-2-Dokumentation als Entwurf erstellt und auf GitHub gespeichert
+- Impressum und Nutzungsbedingungen mit ersten Textentwürfen ergänzt
+- Impressum und Nutzungsbedingungen lokal über den Browser getestet; beide Seiten werden korrekt angezeigt und die Navigation zurück zur Startseite funktioniert
+- Sprint-2-Dokumentation aktualisiert und Screenshots eingebunden
 
 Die Änderungen wurden über den Branch `feature/youssef-design` bereitgestellt und in Pull Requests zur Prüfung eingereicht.
+
+Die rechtlichen Texte sind noch Entwürfe. Angaben zu Ansprechpartner, E-Mail-Adresse und Anschrift im Impressum müssen mit dem Team beziehungsweise der Hochschule abgestimmt werden.
 
 Weitere Ergebnisse, Testergebnisse und Rückmeldungen werden bis zum Sprintabschluss ergänzt.
 
@@ -129,9 +134,10 @@ Weitere Ergebnisse, Testergebnisse und Rückmeldungen werden bis zum Sprintabsch
 
 Folgende Punkte sind noch zu klären oder abzuschließen:
 
-- Kapitel-Seite mit Navigation und Hilfetexten umsetzen
+- Kapitel-Seite mit Navigation und Hilfetexten weiter prüfen und vervollständigen
 - Mobile Darstellung der weiteren Seiten prüfen
-- Rechtliche Platzhaltertexte mit dem Team abstimmen und vervollständigen
+- Angaben im Impressum (Ansprechpartner, Kontakt-E-Mail und Anschrift) mit dem Team beziehungsweise der Hochschule abstimmen
+- Rechtliche Texte durch das Team prüfen und freigeben lassen
 - Profilfunktionen (Speichern, Passwortänderung und Abmelden) später an das Backend anbinden
 - Sprintplan aktualisieren
 - Dokumentation in Nextcloud hochladen
@@ -139,11 +145,11 @@ Folgende Punkte sind noch zu klären oder abzuschließen:
 
 ## 9. Sprint Review und Retrospektive
 
-Am 10.12.2026 soll der umgesetzte MVP im Sprint Review vorgestellt werden. Dabei werden die erreichten Ergebnisse demonstriert und Feedback gesammelt.
+Am 10.12.2026 findet das Sprint Review statt. Dabei werden die im Sprint 2 umgesetzten Funktionen und Designarbeiten vorgestellt. Die Anwendung wird anhand des aktuellen Entwicklungsstands demonstriert. Außerdem wird Feedback gesammelt und besprochen, welche Anforderungen bereits erfüllt sind und welche noch offenbleiben.
 
-Anschließend findet die Retrospektive statt. Das Team bespricht, was gut funktioniert hat, welche Schwierigkeiten aufgetreten sind und welche Verbesserungen für Sprint 3 vereinbart werden.
+Anschließend findet die Retrospektive statt. Das Team reflektiert die Zusammenarbeit, die Aufgabenverteilung und den Ablauf des Sprints. Dabei werden positive Erfahrungen, Schwierigkeiten und mögliche Verbesserungen für Sprint 3 festgehalten.
 
-Die konkreten Ergebnisse und Vereinbarungen werden nach dem Meeting in diesem Abschnitt ergänzt.
+Die konkreten Ergebnisse des Reviews, das Feedback und die vereinbarten Verbesserungsmaßnahmen werden nach dem Meeting ergänzt.
 ## 10. Screenshots der Anwendung
 
 ### Startseite
