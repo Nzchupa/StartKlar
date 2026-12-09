@@ -16,7 +16,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private static final String USER_ID = "userId";
+    /** Name des Session-Attributs mit der ID des angemeldeten Kontos (wird auch vom AdminController gelesen). */
+    public static final String USER_ID = "userId";
 
     private final AuthService service;
 

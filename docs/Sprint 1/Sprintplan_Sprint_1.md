@@ -77,6 +77,24 @@ Status: erledigt · teilweise erledigt · nicht erledigt
 | S1-Z4 | Sprintplanung für das Semester und Sprint 2 planen | Nazar | erledigt | Issues #11 (21.11.) und #12 (26.11.), `docs/Sprint 2/Sprintplan_Sprint_2.md` |
 | S1-Z5 | Einarbeitung der neuen Teammitglieder | Mohamad, Ali | erledigt | Issue #23 (26.11.) |
 | S1-Z6 | Dokumentation Sprint 1 | Youssef | erledigt | `Dokumentation_Sprint_1.md` v1.0, Issue #24 |
+## 3. Sprint Backlog
+
+Priorität nach MoSCoW: **M** = Must, **S** = Should, **C** = Could. Aufwand = geschätzte Gesamtstunden. „Vorschlag“ ist nur ein Vorschlag – jede/r darf sich Aufgaben selbst nehmen.
+
+| ID | Aufgabe | Ergebnis / Akzeptanzkriterium | Prio | Aufwand | Vorschlag | Fällig | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | 
+| S1-01 | Problemstellung, Zielsetzung, Zielgruppe finalisieren | Entwurf `Problemstellung_und_Zielgruppe.md` vom Team gelesen und freigegeben | M | 2 h | Nazar + Review alle | 16.11. |
+| S1-02 | Funktionale Anforderungen bereinigen und ergänzen | Akteur bei allen eingetragen, Aufgaben-/Checklisten-Funktion ergänzt, mind. 10 FA | M | 3 h | Maximilian | 17.11. |
+| S1-03 | Nichtfunktionale Anforderungen prüfbar formulieren | Mind. 5 NFA nach ISO 25010, jede messbar (z. B. „8 von 10 Testpersonen …“); Randbedingungen separat (R-xx) | M | 2 h | Leon | 17.11. |
+| S1-06 | MVP abgrenzen | Liste: welche Must-Anforderungen kommen in den ersten Prototyp, was nicht | M | 2 h | alle  | 17.11. |
+| S1-07 | Use-Case-Diagramm erstellen | Mind. ein zentraler Use Case („Businessplan erstellen“) als Diagramm, im Repo und in der Präsentation | M | 3 h | Nazar | 17.11. |
+| S1-08 | Präsentation Anforderungsanalyse (19.11.) | 10–15 Min., jede/r trägt einen Teil vor, Probedurchlauf gemacht, in Nextcloud | M | 5 h | Youssef, Koordination Nazar | 18.11. |
+| S1-09 | Stakeholder-Gespräch vorbereiten, führen, protokollieren | Termin vereinbart, Fragenliste (siehe Abschnitt 5 im Problemstellungs-Dokument), Protokoll im Repo | M | 25.11. |
+| S1-10 | Technik festlegen und Projektgerüst anlegen | Entscheidung Frontend/Backend im README; Java-Projekt im Repo, startet lokal bei allen | S | 6 h | Leon + Nazar | 24.11. |
+| S1-11 | Wireframes der MVP-Screens | Start, Plan anlegen, Kapitel ausfüllen, Finanzen, Übersicht (z. B. Figma), Link im Repo | S | 6 h | Youssef && Leon | 24.11. |
+| S1-12 | MVP-Präsentation (26.11.) | Abgestimmter MVP-Umfang + Prototyp gezeigt, in Nextcloud | M | 4 h | alle | 25.11. |
+| S1-13 | Orga: Issues und README | Alle Aufgaben als Issues mit Milestone „Sprint 1“, README aktuell | M | 1 h | Nazar | 15.11. |
+| S1-14 | Sprint Review, Retrospektive, Planning Sprint 2 | Protokoll mit konkreten Vereinbarungen für Sprint 2 | M | 1,5 h p. P. | alle | 26.11. |
 
 ---
 
