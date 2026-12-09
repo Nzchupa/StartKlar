@@ -310,3 +310,37 @@ Tests ausführen:
 | `401 Unauthorized` | Benutzer muss sich zuerst anmelden. |
 | `403 Forbidden` | Das Benutzerkonto ist gesperrt. |
 | `409 Conflict` | Die E-Mail-Adresse ist bereits registriert. |
+
+## Admin-Bereich (@author Nazar Chuprii)
+
+Nur für angemeldete Admins: ohne Anmeldung **401**, ohne Admin-Rolle oder gesperrt **403** (NFA-20).
+Code: `AdminController`, `AdminService`, `AuditService`, `AdminInitializer`; Tests: `AdminControllerTest`.
+
+| Methode | Pfad | Anfrage | Antwort |
+| --- | --- | --- | --- |
+| GET | `/api/admin/users?search=&role=&status=` | – | Liste der Konten (ohne Passwort-Hash) |
+| PUT | `/api/admin/users/{id}/status` | `{"status":"LOCKED"}` | Konto |
+| PUT | `/api/admin/users/{id}/role` | `{"role":"ADMIN"}` | Konto |
+| DELETE | `/api/admin/users/{id}` | – | 204 |
+| GET | `/api/admin/stats?range=7\|30\|12m` | – | zusammengefasste Statistik |
+| GET | `/api/admin/audit?search=&area=` | – | Audit-Protokoll, neueste zuerst |
+
+Regeln: eigenes Konto nicht sperren/löschen, eigene Rolle nicht ändern (400); letzter Admin bleibt (409); jede Änderung landet im Audit-Protokoll.
+
+**Erster Admin** – wird beim Start angelegt, wenn diese Umgebungsvariablen gesetzt sind (nie ins Repository schreiben):
+
+```bash
+STARTKLAR_ADMIN_EMAIL=admin@startklar.de STARTKLAR_ADMIN_PASSWORD='Admin1234!' ./mvnw spring-boot:run
+```
+
+PowerShell (Variablen gelten, solange das Fenster offen ist):
+
+```powershell
+$env:STARTKLAR_ADMIN_EMAIL = "admin@startklar.de"
+$env:STARTKLAR_ADMIN_PASSWORD = "Admin1234!"
+.\mvnw.cmd spring-boot:run
+```
+
+Das Passwort braucht mindestens 8 Zeichen. Gibt es das Konto schon, wird es beim Start zum Admin gemacht. Danach kann man sich unter `/pages/auth/login.html` anmelden und landet direkt im Admin-Bereich.
+
+Frontend, Datenformate und geplante Endpunkte (Support, Feedback, Inhalte): [frontend/ADMIN.md](../frontend/ADMIN.md).

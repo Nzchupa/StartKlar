@@ -144,6 +144,59 @@ Am 10.12.2026 soll der umgesetzte MVP im Sprint Review vorgestellt werden. Dabei
 Anschließend findet die Retrospektive statt. Das Team bespricht, was gut funktioniert hat, welche Schwierigkeiten aufgetreten sind und welche Verbesserungen für Sprint 3 vereinbart werden.
 
 Die konkreten Ergebnisse und Vereinbarungen werden nach dem Meeting in diesem Abschnitt ergänzt.
+
+## 10. Ergänzung: Konzept für den Admin-Bereich (Stand 04.12.2026)
+
+In Sprint 2 wurde das Konzept für den Admin-Bereich erarbeitet. Umgesetzt wird er erst, wenn Anmeldung und Rollen vorhanden sind (geplant ab Sprint 3).
+
+### 10.1 Ergebnis
+
+- Klickbarer HTML-Prototyp mit Beispieldaten: [`docs/Design/Admin-Prototyp.html`](../Design/Admin-Prototyp.html)
+- Neue Anforderungen FA-27 bis FA-33 und NFA-20 bis NFA-23 im [Anforderungsdokument](../Sprint%201/anforderungen/Anforderungen.md) (Version 0.3)
+- Rechtematrix, Entscheidungen und Umsetzungshinweise in [Benutzerrollen und Berechtigungen](../Sprint%201/Benutzerrollen.md) (Version 0.2)
+
+### 10.2 Aufbau des Admin-Bereichs
+
+| Menüpunkt | Inhalt | Anforderung |
+| --- | --- | --- |
+| Statistiken | Neue Benutzer (7 Tage, 30 Tage, 12 Monate), Benutzer gesamt, neue Pläne, Pläne je Branche, Abbruchstellen – nur zusammengefasst | FA-28 |
+| Benutzer | Konten suchen und filtern, sperren, entsperren, löschen, Rolle zwischen Nutzer und Admin ändern | FA-23, FA-24, FA-27 |
+| Support | Anfragen aus dem Kontaktformular mit Status „Offen“, „In Bearbeitung“, „Erledigt“ beantworten | FA-31, FA-32 |
+| Feedback | Bewertungen und Kommentare der Nutzer mit Status „Neu“, „Gelesen“, „Umgesetzt“ | FA-29, FA-30 |
+| Branchen & Hilfetexte | Branchen, Gründungshinweise und Hilfetexte der Kapitel pflegen | FA-25, FA-12 |
+| Audit-Protokoll | Alle Aktionen der Admins, nicht änderbar | FA-33 |
+
+Wichtige Entscheidungen:
+
+- Admins sehen keine Inhalte von Businessplänen (Datenschutz, NFA-21). Eine Moderation von Inhalten ist deshalb nicht nötig.
+- Weitere Admins kann nur ein bestehender Admin ernennen. Die eigene Rolle kann nicht geändert werden, der letzte Admin bleibt immer erhalten.
+- Kritische Aktionen (Löschen, Sperren, Rollenwechsel) werden erst nach Bestätigung ausgeführt (NFA-23).
+
+### 10.3 Navigation der Anwendung (Vorschlag)
+
+- **Gast:** Startseite · So funktioniert's · Beispiele · Gründungswissen · Login / Registrieren
+- **Nutzer:** Dashboard · Meine Unternehmen · Ziele · Wissen & Hilfe · Avatar-Menü (Profil, Abmelden)
+- **Im geöffneten Plan:** Unterleiste mit Fortschritt – nicht im Hauptmenü
+- **Admin:** zusätzlich der Menüpunkt „Admin“ mit den sechs Bereichen aus 10.2
+- **Footer (alle):** Impressum · Datenschutz · Nutzungsbedingungen · Kontakt (wird zum Supportformular, FA-31)
+
+### 10.4 Geplante Umsetzung
+
+1. Grundlage (nach Anmeldung und Rollen): Konto mit Status, Registrierungs- und Anmeldedatum; jeder Businessplan gehört einem Nutzer (NFA-14); erster Admin über Umgebungsvariablen
+2. Zugriffsschutz für `/api/admin/...` (NFA-20)
+3. Audit-Protokoll (FA-33)
+4. Benutzerverwaltung und Rollenvergabe (FA-23, FA-24, FA-27)
+5. Statistiken (FA-28)
+6. Feedback (FA-29, FA-30)
+7. Support (FA-31, FA-32)
+8. optional: Branchen und Hilfetexte in der Datenbank pflegen (FA-25)
+
+Zu jedem Schritt gehören Backend, passende Funktion in `api.js`, Seite, Tests und Dokumentation im selben Pull Request.
+
+### 10.5 Offene Punkte
+
+- **Ablauf eines Businessplans:** FA-03 verlangt fünf Kapitel, der neue Ablauf für Sprint 3 sieht „Unternehmensdaten → Finanzen → Ergebnis“ vor. Vorschlag: „Unternehmensdaten → Kapitel → Finanzen → Ergebnis“. Entscheidung im Sprint Planning am 10.12.2026.
+- Use-Case-Diagramm, ER-Modell (#22), UML-Klassendiagramm (#26) und Datenschutzerklärung (#48) um Admin-Bereich, Feedback und Support ergänzen.
 ## 10. Screenshots der Anwendung
 
 ### Startseite
