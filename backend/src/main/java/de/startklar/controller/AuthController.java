@@ -20,6 +20,9 @@ public class AuthController {
 
     public static final String USER_ID = "USER_ID";
 
+    public record RegisterRequest(String name, String email, String password) {}
+    public record LoginRequest(String email, String password) {}
+
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
@@ -28,24 +31,23 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody User user, HttpSession session) {
-        if (user.getName() == null || user.getName().isBlank()
-                || user.getEmail() == null || user.getEmail().isBlank() || !user.getEmail().contains("@")
-                || user.getPassword() == null || user.getPassword().length() < 6) {
+    public ResponseEntity<?> register(@RequestBody RegisterRequest req, HttpSession session) {
+        if (req.name() == null || req.name().isBlank()
+                || req.email() == null || req.email().isBlank() || !req.email().contains("@")
+                || req.password() == null || req.password().length() < 6) {
             return ResponseEntity.badRequest().body(Map.of("message", "Ungültige Registrierungsdaten"));
         }
 
-        String normalizedEmail = user.getEmail().trim().toLowerCase();
-        if (userRepository.existsByEmail(normalizedEmail) || userRepository.existsByEmail(user.getEmail().trim())) {
+        String normalizedEmail = req.email().trim().toLowerCase();
+        if (userRepository.existsByEmail(normalizedEmail) || userRepository.existsByEmail(req.email().trim())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "E-Mail ist bereits registriert"));
         }
 
+        User user = new User();
+        user.setName(req.name().trim());
         user.setEmail(normalizedEmail);
-        user.setName(user.getName().trim());
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        if (user.getCreatedAt() == null) {
-            user.setCreatedAt(LocalDateTime.now());
-        }
+        user.setPassword(passwordEncoder.encode(req.password()));
+        user.setCreatedAt(LocalDateTime.now());
         user.setLastLoginAt(LocalDateTime.now());
 
         User savedUser = userRepository.save(user);
@@ -55,9 +57,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> credentials, HttpSession session) {
-        String rawEmail = credentials.get("email");
-        String password = credentials.get("password");
+    public ResponseEntity<?> login(@RequestBody LoginRequest req, HttpSession session) {
+        String rawEmail = req.email();
+        String password = req.password();
 
         if (rawEmail == null || rawEmail.isBlank() || password == null || password.isBlank()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "E-Mail oder Passwort falsch"));
@@ -79,7 +81,7 @@ public class AuthController {
 
             if (matches) {
                 if (user.getStatus() != null && !"ACTIVE".equalsIgnoreCase(user.getStatus().name())) {
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("message", "Konto ist gesperrt"));
+                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("message", "Dieses Konto ist gesperrt."));
                 }
                 user.setLastLoginAt(LocalDateTime.now());
                 userRepository.save(user);
@@ -104,9 +106,9 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(HttpSession session) {
+    public ResponseEntity<Void> logout(HttpSession session) {
         session.invalidate();
-        return ResponseEntity.ok(Map.of("message", "Logout erfolgreich"));
+        return ResponseEntity.noContent().build();
     }
 
     private Map<String, Object> toUserMap(User user) {
