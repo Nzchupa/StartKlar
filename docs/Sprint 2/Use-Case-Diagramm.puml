@@ -1,0 +1,136 @@
+@startuml Use-Case-Diagramm
+' StartKlar – Use-Case-Diagramm
+' Gruppe 5 · Einführung in die Informatik I · HS Mittweida · WS 2026/27
+' Version 0.2 · Stand: 09.12.2026 · Grundlage: Anforderungen.md v0.3, Benutzerrollen.md v0.2
+' 0.1 (17.11.2026): ein Akteur „Gründer/in“, FA-01 bis FA-21
+' 0.2 (09.12.2026): Akteure Gast, Nutzer und Admin; Use Cases FA-22 bis FA-33 (Gast-Ansicht, Konto, Feedback, Support, Admin-Bereich)
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam ArrowColor #444444
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  BackgroundColor<<MVP>> #D6EAF8
+  BorderColor<<MVP>> #1F618D
+  BackgroundColor<<Admin>> #E8F5E9
+  BorderColor<<Admin>> #2E7D32
+}
+hide stereotype
+
+title StartKlar – Use-Case-Diagramm (v0.2, 09.12.2026)
+
+actor "Gast" as Gast
+actor "Nutzer\n(Gründer/in)" as Nutzer
+actor "Admin" as Admin
+
+Nutzer -|> Gast
+
+rectangle "StartKlar" {
+
+  package "Öffentlich" {
+    usecase "Startseite und Beispiele\nansehen (FA-22)" as UC22
+    usecase "Registrieren\n(FA-01)" as UC01R
+    usecase "Supportanfrage stellen\n(FA-31)" as UC31
+  }
+
+  package "Konto" {
+    usecase "Anmelden / Abmelden\n(FA-01)" as UC01A
+    usecase "Konto mit allen Daten\nlöschen (FA-26)" as UC26
+    usecase "Feedback abgeben\n(FA-29)" as UC29
+  }
+
+  package "Businessplan" {
+    usecase "Businessplan anlegen\n(FA-02)" as UC02 <<MVP>>
+    usecase "Branche wählen\n(FA-10)" as UC10 <<MVP>>
+    usecase "Vorlage mit Gliederung\nladen (FA-11)" as UC11 <<MVP>>
+    usecase "Branchenhinweise\nanzeigen (FA-12)" as UC12
+    usecase "Vergleichbare Unternehmen\nanzeigen (FA-13)" as UC13
+    usecase "Einstellungen aus altem\nPlan importieren (FA-17)" as UC17
+
+    usecase "Kapitel schrittweise\nbearbeiten (FA-03)" as UC03 <<MVP>>
+    usecase "Eingaben speichern\n(FA-04)" as UC04 <<MVP>>
+    usecase "Hilfetexte und Beispiele\nanzeigen (FA-05)" as UC05 <<MVP>>
+    usecase "Fachbegriffe\nnachschlagen (FA-15)" as UC15
+    usecase "Persona anlegen\n(FA-20)" as UC20
+
+    usecase "Mitarbeiter und Kosten\neintragen (FA-16)" as UC16 <<MVP>>
+    usecase "Gewinn / Verlust\nberechnen (FA-14)" as UC14 <<MVP>>
+    usecase "Finanzkennzahlen\nberechnen (FA-07)" as UC07
+
+    usecase "Fortschritt anzeigen\n(FA-06)" as UC06
+    usecase "Unternehmensziele\nverwalten (FA-21)" as UC21
+    usecase "Businesspläne verwalten\nund löschen (FA-09)" as UC09
+    usecase "Abschnitte ausblenden\n(FA-18)" as UC18
+    usecase "Businessplan als PDF\nexportieren (FA-08/FA-19)" as UC19
+  }
+
+  package "Admin-Bereich" {
+    usecase "Konten ansehen und\nsuchen (FA-23)" as UC23 <<Admin>>
+    usecase "Konto sperren, entsperren,\nlöschen (FA-24)" as UC24 <<Admin>>
+    usecase "Rolle eines Kontos\nändern (FA-27)" as UC27 <<Admin>>
+    usecase "Statistiken ansehen\n(FA-28)" as UC28 <<Admin>>
+    usecase "Feedback bearbeiten\n(FA-30)" as UC30 <<Admin>>
+    usecase "Supportanfragen\nbearbeiten (FA-32)" as UC32 <<Admin>>
+    usecase "Branchen und Hilfetexte\npflegen (FA-25)" as UC25 <<Admin>>
+    usecase "Audit-Protokoll\n(FA-33)" as UC33 <<Admin>>
+  }
+}
+
+' Gast (alles davon darf auch der Nutzer)
+Gast --> UC22
+Gast --> UC01R
+Gast --> UC31
+
+' Nutzer
+Nutzer --> UC01A
+Nutzer --> UC26
+Nutzer --> UC29
+Nutzer --> UC02
+Nutzer --> UC03
+Nutzer --> UC16
+Nutzer --> UC06
+Nutzer --> UC21
+Nutzer --> UC09
+Nutzer --> UC18
+Nutzer --> UC19
+
+' Admin
+UC01A <-- Admin
+UC23 <-- Admin
+UC27 <-- Admin
+UC28 <-- Admin
+UC30 <-- Admin
+UC32 <-- Admin
+UC25 <-- Admin
+UC33 <-- Admin
+
+' Beziehungen Businessplan
+UC02 ..> UC10 : <<include>>
+UC02 ..> UC11 : <<include>>
+UC12 ..> UC10 : <<extend>>
+UC13 ..> UC10 : <<extend>>
+UC17 ..> UC02 : <<extend>>
+UC03 ..> UC04 : <<include>>
+UC05 ..> UC03 : <<extend>>
+UC15 ..> UC03 : <<extend>>
+UC20 ..> UC03 : <<extend>>
+UC16 ..> UC14 : <<include>>
+UC07 ..> UC14 : <<extend>>
+
+' Beziehungen Admin-Bereich
+UC24 ..> UC23 : <<extend>>
+UC24 ..> UC33 : <<include>>
+UC27 ..> UC33 : <<include>>
+
+legend right
+  |<back:#D6EAF8>      </back>| Teil des MVP |
+  |<back:#E8F5E9>      </back>| Admin-Bereich (Konzept Sprint 2, PR #80) |
+  |<back:#FFFFFF>      </back>| spätere Sprints |
+  Nutzer erbt alle Use Cases des Gastes.
+endlegend
+
+@enduml

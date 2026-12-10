@@ -37,11 +37,28 @@ Alle Anforderungen mit Priorität: [Anforderungsdokument](docs/Sprint%201/anford
 
 | Sprint | Zeitraum | Ziel | Status |
 | --- | --- | --- | --- |
-| Sprint 0 | bis 05.11.2026 | Team, Rollen, Projektidee vorstellen | ✅ erledigt |
-| **Sprint 1** | 13.11. – 26.11.2026 | Anforderungsanalyse (19.11.) und **erste lauffähige MVP-Version** (26.11.) | 🔄 läuft – [Sprintplan](docs/Sprint%201/Sprintplan_Sprint_1.md) |
-| Sprint 2 | ab 27.11.2026 | wird am 26.11. geplant | ⏳ |
+| Sprint 0 | bis 05.11.2026 | Team, Rollen, Projektidee vorstellen | erledigt |
+| Sprint 1 | 13.11. – 26.11.2026 | Anforderungsanalyse (19.11.) und erste lauffähige MVP-Version (26.11.) | erledigt – [Sprintplan](docs/Sprint%201/Sprintplan_Sprint_1.md) · [Dokumentation](docs/Sprint%201/Dokumentation_Sprint_1.md) · Release `Sprint_1` |
+| **Sprint 2** | 27.11. – 10.12.2026 | MVP als echte Anwendung mit Datenbank, Stakeholderanalyse | Review am 10.12. – [Sprintplan](docs/Sprint%202/Sprintplan_Sprint_2.md) · [Dokumentation](docs/Sprint%202/Dokumentation_Sprint_2.md) |
+| Sprint 3 | 11.12. – 17.12.2026 | Anmeldung und Seiten im Frontend anbinden, Zwischenpräsentation | geplant – [Milestone Sprint 3](https://github.com/Nzchupa/StartKlar/milestone/3) |
 
-**Wichtige Termine:** 19.11. Anforderungsanalyse · 26.11. MVP · 10.12. Stakeholderanalyse · 17.12. Zwischenpräsentation · 28.01. Abschlusspräsentation · 31.01.2027 Beleg
+### Was schon funktioniert (Stand: 09.12.2026)
+
+- Backend mit H2-Datenbank und REST-API für Businesspläne, Kapitel und Finanzen
+- Anmeldung und Registrierung im Backend, Passwörter werden nur als Hash gespeichert
+- Admin-Bereich: Statistiken, Benutzer, Support, Feedback, Branchen und Hilfetexte, Audit-Protokoll
+- `frontend/js/api.js` als Schnittstelle zwischen Frontend und Backend
+- 43 automatische Tests, die bei jedem Pull Request über GitHub Actions laufen
+- Neues Design mit Startseite, Unternehmens-, Profil-, Login- und Registrierungsseite (teilweise noch mit Beispieldaten)
+
+### Als Nächstes (Sprint 3)
+
+- Anmeldung, Registrierung und Profilseite im Frontend anbinden
+- „Mein Unternehmen“ und Businessplan mit Fortschrittsanzeige
+- Steuern und Kredite fertigstellen
+- Neue Seiten testen, QA-Report
+
+**Wichtige Termine:** 19.11. Anforderungsanalyse (erledigt) · 26.11. MVP (erledigt) · 10.12. Sprint 2 Review und Stakeholderanalyse · 17.12. Zwischenpräsentation · 28.01. Abschlusspräsentation · 31.01.2027 Beleg
 
 ---
 
@@ -65,6 +82,8 @@ Aufgaben werden unabhängig von der Rolle frei gewählt.
 | Was | Link |
 | --- | --- |
 | Aufgaben (Issues) | [Issues](https://github.com/Nzchupa/StartKlar/issues) |
+| Sprints (Milestones) | [Milestones](https://github.com/Nzchupa/StartKlar/milestones) |
+| Abgabedateien (Word, Bilder) | [docs/Abgabe](docs/Abgabe) |
 | GitHub-Anleitung für das Team | [GitHub-Anleitung StartKlar (PDF)](GitHub-Anleitung%20StartKlar.pdf) |
 | Vorlesungsmaterialien (Folien, Übungen) | [MiCloud](https://micloud.hs-mittweida.de/index.php/s/9JPoaqfyKaTxk8F) |
 | Unser Abgabeordner (Protokolle, Präsentationen, Beleg) | [MiCloud](https://micloud.hs-mittweida.de/index.php/s/G27cQJE8gwN3ztx) |
@@ -173,12 +192,12 @@ StartKlar/
 │   ├── index.html
 │   └── pages/  css/  js/  assets/
 └── docs/
+    ├── Sprint 1/              Sprintplan, Dokumentation, Anforderungen, Use Cases
+    ├── Sprint 2/              Sprintplan, Dokumentation, Stakeholderanalyse,
+    │                          Datenschutzkonzept, UML- und Use-Case-Diagramm
+    ├── Design/                Designsystem, Admin-Prototyp
     ├── Presentation/          Präsentationen
-    └── Sprint 1/
-        ├── Problemstellung_und_Zielgruppe.md
-        ├── Sprintplan_Sprint_1.md
-        ├── anforderungen/     Anforderungsdokument
-        └── User-Case/         Use-Case-Diagramm
+    └── Abgabe/                Dateien für die MiCloud, benannt nach Sprintplan-ID und Version
 ```
 
 Das Backend-Team arbeitet nur in `backend/`, das Frontend-Team nur in `frontend/`.
