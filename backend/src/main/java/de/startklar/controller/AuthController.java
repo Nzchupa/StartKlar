@@ -34,10 +34,11 @@ public class AuthController {
         User savedUser = userRepository.save(user);
         session.setAttribute(USER_ID, savedUser.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                "message", "Registrierung erfolgreich",
                 "id", savedUser.getId(),
                 "name", savedUser.getName() != null ? savedUser.getName() : "",
-                "email", savedUser.getEmail()
+                "email", savedUser.getEmail(),
+                "role", savedUser.getRole() != null ? savedUser.getRole().name() : "USER",
+                "status", savedUser.getStatus() != null ? savedUser.getStatus().name() : "ACTIVE"
         ));
     }
 
@@ -51,10 +52,11 @@ public class AuthController {
             User user = userOpt.get();
             session.setAttribute(USER_ID, user.getId());
             return ResponseEntity.ok(Map.of(
-                    "message", "Login erfolgreich",
                     "id", user.getId(),
                     "name", user.getName() != null ? user.getName() : "",
-                    "email", user.getEmail()
+                    "email", user.getEmail(),
+                    "role", user.getRole() != null ? user.getRole().name() : "USER",
+                    "status", user.getStatus() != null ? user.getStatus().name() : "ACTIVE"
             ));
         }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Ungültige Anmeldedaten"));
@@ -72,7 +74,8 @@ public class AuthController {
                         "id", user.getId(),
                         "name", user.getName() != null ? user.getName() : "",
                         "email", user.getEmail(),
-                        "role", user.getRole() != null ? user.getRole().name() : "USER"
+                        "role", user.getRole() != null ? user.getRole().name() : "USER",
+                        "status", user.getStatus() != null ? user.getStatus().name() : "ACTIVE"
                 )))
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Benutzer nicht gefunden")));
     }
