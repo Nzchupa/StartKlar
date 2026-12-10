@@ -1,6 +1,7 @@
 package de.startklar.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -22,19 +23,33 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private UserStatus status;
+
+    private LocalDate createdAt;
 
     private LocalDateTime lastLoginAt;
 
     public User() {
+        this.createdAt = LocalDate.now();
     }
 
-    public User(String name, String email, String password, Role role, String status) {
+    public User(String name, String email, String password) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.role = Role.USER;
+        this.status = UserStatus.ACTIVE;
+        this.createdAt = LocalDate.now();
+    }
+
+    public User(String name, String email, String password, Role role, UserStatus status) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.role = role;
         this.status = status;
+        this.createdAt = LocalDate.now();
     }
 
     public Long getId() {
@@ -69,6 +84,14 @@ public class User {
         this.password = password;
     }
 
+    public String getPasswordHash() {
+        return password;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.password = passwordHash;
+    }
+
     public Role getRole() {
         return role;
     }
@@ -77,12 +100,20 @@ public class User {
         this.role = role;
     }
 
-    public String getStatus() {
+    public UserStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(UserStatus status) {
         this.status = status;
+    }
+
+    public LocalDate getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDate createdAt) {
+        this.createdAt = createdAt;
     }
 
     public LocalDateTime getLastLoginAt() {
