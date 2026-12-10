@@ -34,4 +34,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> invalidFormat() {
         return ResponseEntity.badRequest().body(new ErrorResponse("Die Anfrage enthält ungültige oder fehlende Daten."));
     }
+        /**
+     * Meldet Fehler bei der Authentifizierung.
+     * @param e Fehler
+     * @return Antwort
+     */
+    @ExceptionHandler(AuthException.class)
+    public ResponseEntity<ErrorResponse> authError(AuthException e) {
+        return ResponseEntity.status(e.getStatus())
+                .body(new ErrorResponse(e.getMessage()));
+    }
 }

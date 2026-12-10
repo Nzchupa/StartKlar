@@ -61,3 +61,9 @@ frontend/
 Der klickbare Entwurf für die Präsentation wird direkt als Seiten in `pages/` gebaut,
 vorerst mit Beispieldaten. Später werden die Beispieldaten durch echte Daten aus dem
 Backend ersetzt. So muss nichts doppelt gebaut werden.
+
+## Admin-Bereich
+
+Der Admin-Bereich (`pages/admin.html`) läuft vorerst im Demo-Modus mit Beispieldaten:
+**http://localhost:8080/pages/admin-demo-login.html** öffnen und „Als Admin anmelden (Demo)“ klicken.
+Aufbau, Schnittstelle zum Backend und Umstellung vom Demo-Modus: [ADMIN.md](ADMIN.md).
