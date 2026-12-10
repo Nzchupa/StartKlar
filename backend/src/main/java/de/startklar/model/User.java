@@ -1,7 +1,6 @@
 package de.startklar.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -26,12 +25,12 @@ public class User {
     @Enumerated(EnumType.STRING)
     private UserStatus status;
 
-    private LocalDate createdAt;
+    private LocalDateTime createdAt;
 
     private LocalDateTime lastLoginAt;
 
     public User() {
-        this.createdAt = LocalDate.now();
+        this.createdAt = LocalDateTime.now();
     }
 
     public User(String name, String email, String password) {
@@ -40,7 +39,7 @@ public class User {
         this.password = password;
         this.role = Role.USER;
         this.status = UserStatus.ACTIVE;
-        this.createdAt = LocalDate.now();
+        this.createdAt = LocalDateTime.now();
     }
 
     public User(String name, String email, String password, Role role, UserStatus status) {
@@ -49,7 +48,7 @@ public class User {
         this.password = password;
         this.role = role;
         this.status = status;
-        this.createdAt = LocalDate.now();
+        this.createdAt = LocalDateTime.now();
     }
 
     public Long getId() {
@@ -108,11 +107,11 @@ public class User {
         this.status = status;
     }
 
-    public LocalDate getCreatedAt() {
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDate createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
 
