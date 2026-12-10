@@ -93,7 +93,7 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "E-Mail oder Passwort falsch"));
     }
 
-    @GetMapping({"/me", "/session"})
+    @GetMapping("/me")
     public ResponseEntity<?> me(HttpSession session) {
         Object idObj = session.getAttribute(USER_ID);
         if (idObj == null) {
