@@ -57,12 +57,24 @@
             <p><a href="../../index.html">Zurück zur Startseite</a></p>
         </div>
     </main>
+<script>
+  document.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
 
-    <script src="/js/api.js" defer></script>
-    <script src="/js/pages/login.js" defer></script>
-    <!-- Nur für die Demo-Anmeldung als Admin (siehe Kommentar oben) -->
-    <script src="/js/admin-demo-data.js" defer></script>
-    <script src="/js/admin-api.js" defer></script>
-    <script src="/js/pages/admin-demo-login.js" defer></script>
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    if (res.ok) {
+      window.location.href = '../../index.html';
+    } else {
+      alert('خطأ في تسجيل الدخول');
+    }
+  });
+</script>
 </body>
 </html>
