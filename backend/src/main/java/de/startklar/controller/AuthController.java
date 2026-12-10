@@ -14,6 +14,8 @@ import java.util.Optional;
 @CrossOrigin(origins = "*")
 public class AuthController {
 
+    public static final String USER_ID = "USER_ID";
+
     private final UserRepository userRepository;
 
     public AuthController(UserRepository userRepository) {
