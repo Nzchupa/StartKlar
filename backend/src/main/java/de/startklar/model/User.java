@@ -1,6 +1,7 @@
 package de.startklar.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -20,6 +21,21 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    private String status;
+
+    private LocalDateTime lastLoginAt;
+
+    public User() {
+    }
+
+    public User(String name, String email, String password, Role role, String status) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.status = status;
+    }
 
     public Long getId() {
         return id;
@@ -59,5 +75,21 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getLastLoginAt() {
+        return lastLoginAt;
+    }
+
+    public void setLastLoginAt(LocalDateTime lastLoginAt) {
+        this.lastLoginAt = lastLoginAt;
     }
 }
