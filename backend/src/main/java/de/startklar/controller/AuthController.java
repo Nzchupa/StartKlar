@@ -22,6 +22,8 @@ public class AuthController {
 
     public record RegisterRequest(String name, String email, String password) {}
     public record LoginRequest(String email, String password) {}
+    public record UpdateProfileRequest(String name, String email, String telefon, String avatar) {}
+    public record ChangePasswordRequest(String currentPassword, String newPassword) {}
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -105,6 +107,92 @@ public class AuthController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Benutzer nicht gefunden")));
     }
 
+    @PutMapping("/profile")
+    public ResponseEntity<?> updateProfile(@RequestBody UpdateProfileRequest req, HttpSession session) {
+        Object idObj = session.getAttribute(USER_ID);
+        if (idObj == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
+        }
+
+        Optional<User> userOpt = userRepository.findById((Long) idObj);
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
+        }
+
+        if (req.name() == null || req.name().isBlank()
+                || req.email() == null || req.email().isBlank() || !req.email().contains("@")) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Bitte gültigen Namen und E-Mail eingeben."));
+        }
+
+        User user = userOpt.get();
+        String newEmail = req.email().trim().toLowerCase();
+
+        if (!newEmail.equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmail(newEmail)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "Diese E-Mail-Adresse wird bereits verwendet."));
+        }
+
+        user.setName(req.name().trim());
+        user.setEmail(newEmail);
+        user.setTelefon(req.telefon() != null ? req.telefon().trim() : null);
+
+        if (req.avatar() != null) {
+            user.setAvatar(req.avatar().isBlank() ? null : req.avatar());
+        }
+
+        User savedUser = userRepository.save(user);
+        return ResponseEntity.ok(toUserMap(savedUser));
+    }
+
+    @PutMapping("/password")
+    public ResponseEntity<?> changePassword(@RequestBody ChangePasswordRequest req, HttpSession session) {
+        Object idObj = session.getAttribute(USER_ID);
+        if (idObj == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
+        }
+
+        Optional<User> userOpt = userRepository.findById((Long) idObj);
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
+        }
+
+        if (req.currentPassword() == null || req.currentPassword().isBlank()
+                || req.newPassword() == null || req.newPassword().length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Das neue Passwort muss mindestens 6 Zeichen lang sein."));
+        }
+
+        User user = userOpt.get();
+        String storedPassword = user.getPassword();
+        boolean matches = storedPassword != null && (
+                storedPassword.equals(req.currentPassword()) ||
+                (storedPassword.startsWith("$2") && passwordEncoder.matches(req.currentPassword(), storedPassword))
+        );
+
+        if (!matches) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", "Aktuelles Passwort ist falsch."));
+        }
+
+        user.setPassword(passwordEncoder.encode(req.newPassword()));
+        userRepository.save(user);
+        return ResponseEntity.ok(Map.of("message", "Passwort erfolgreich geändert."));
+    }
+
+    @DeleteMapping("/account")
+    public ResponseEntity<?> deleteAccount(HttpSession session) {
+        Object idObj = session.getAttribute(USER_ID);
+        if (idObj == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
+        }
+
+        Long userId = (Long) idObj;
+        if (!userRepository.existsById(userId)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
+        }
+
+        userRepository.deleteById(userId);
+        session.invalidate();
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpSession session) {
         session.invalidate();
@@ -116,6 +204,8 @@ public class AuthController {
         map.put("id", user.getId());
         map.put("name", user.getName() != null ? user.getName() : "");
         map.put("email", user.getEmail());
+        map.put("telefon", user.getTelefon() != null ? user.getTelefon() : "");
+        map.put("avatar", user.getAvatar() != null ? user.getAvatar() : "");
         map.put("role", user.getRole() != null ? user.getRole().name() : "USER");
         map.put("status", user.getStatus() != null ? user.getStatus().name() : "ACTIVE");
         map.put("createdAt", user.getCreatedAt() != null ? user.getCreatedAt().toString() : null);
