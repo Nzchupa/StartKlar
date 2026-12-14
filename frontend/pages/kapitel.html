@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Businessplan-Kapitel – StartKlar</title>
+
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="site-logo" href="/">StartKlar</a>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            <h1>Dein Businessplan</h1>
+            <p>Bearbeite deinen Businessplan Schritt für Schritt.</p>
+
+            <nav aria-label="Kapitel-Navigation">
+                <ol id="chapter-list">
+                    <li>Geschäftsidee</li>
+                    <li>Markt und Wettbewerb</li>
+                    <li>Marketing</li>
+                    <li>Team und Organisation</li>
+                    <li>Finanzplan</li>
+                </ol>
+            </nav>
+
+            <section id="chapter-content" aria-live="polite">
+                <h2 id="chapter-title">Geschäftsidee</h2>
+
+                <label for="chapter-input" id="chapter-label">Beschreibe deine Geschäftsidee:</label>
+                <textarea id="chapter-input" rows="8"></textarea>
+
+                <details>
+                    <summary>Hilfetext und Beispiel anzeigen</summary>
+                    <p id="chapter-help">
+                        Beschreibe, welches Problem dein Unternehmen löst
+                        und welches Produkt oder welche Dienstleistung du anbietest.
+                    </p>
+                    <p id="chapter-example">
+                        Beispiel: Ein lokaler Lieferservice für gesunde Mahlzeiten.
+                    </p>
+                </details>
+            </section>
+
+            <div class="chapter-actions">
+                <button type="button" id="previous-button" disabled>
+                    Zurück
+                </button>
+                <button type="button" id="next-button">
+                    Weiter
+                </button>
+            </div>
+
+            <p id="save-status" role="status" aria-live="polite"></p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>Gruppe 5 · Hochschule Mittweida · WS 2026/27</span>
+            <span id="backend-status" class="backend-status">
+                Backend wird geprüft …
+            </span>
+        </div>
+    </footer>
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/pages/kapitel.js" defer></script>
+</body>
+</html>
