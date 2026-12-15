@@ -1,0 +1,23 @@
+{
+  "name": "startklar-frontend-tests",
+  "private": true,
+  "description": "Automatische Prüfungen für das StartKlar-Frontend: HTML-Validierung, Linkprüfung, ESLint und Browser-Tests (Playwright)",
+  "type": "module",
+  "scripts": {
+    "lint:html": "html-validate -c .htmlvalidate.json \"../frontend/**/*.html\"",
+    "lint:links": "node scripts/check-links.mjs",
+    "lint:js": "cd .. && eslint -c frontend-tests/eslint.config.mjs frontend/js",
+    "lint": "npm run lint:html && npm run lint:links && npm run lint:js",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "test": "npm run lint && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.0.0",
+    "html-validate": "^11.29.0"
+  }
+}

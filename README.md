@@ -39,8 +39,9 @@ Alle Anforderungen mit Priorität: [Anforderungsdokument](docs/Sprint%201/anford
 | --- | --- | --- | --- |
 | Sprint 0 | bis 05.11.2026 | Team, Rollen, Projektidee vorstellen | erledigt |
 | Sprint 1 | 13.11. – 26.11.2026 | Anforderungsanalyse (19.11.) und erste lauffähige MVP-Version (26.11.) | erledigt – [Sprintplan](docs/Sprint%201/Sprintplan_Sprint_1.md) · [Dokumentation](docs/Sprint%201/Dokumentation_Sprint_1.md) · Release `Sprint_1` |
-| **Sprint 2** | 27.11. – 10.12.2026 | MVP als echte Anwendung mit Datenbank, Stakeholderanalyse | Review am 10.12. – [Sprintplan](docs/Sprint%202/Sprintplan_Sprint_2.md) · [Dokumentation](docs/Sprint%202/Dokumentation_Sprint_2.md) |
-| Sprint 3 | 11.12. – 17.12.2026 | Anmeldung und Seiten im Frontend anbinden, Zwischenpräsentation | geplant – [Milestone Sprint 3](https://github.com/Nzchupa/StartKlar/milestone/3) |
+| Sprint 2 | 27.11. – 10.12.2026 | MVP als echte Anwendung mit Datenbank, Stakeholderanalyse | erledigt – [Sprintplan](docs/Sprint%202/Sprintplan_Sprint_2.md) · [Dokumentation](docs/Sprint%202/Dokumentation_Sprint_2.md) |
+| **Sprint 3** | 11.12. – 17.12.2026 | Vorhandene Seiten an Backend und Design anbinden, Zwischenpräsentation | läuft – [Sprintplan](docs/Sprint%203/Sprintplan_Sprint_3.md) · [Milestone Sprint 3](https://github.com/Nzchupa/StartKlar/milestone/3) |
+| Sprint 4 | 18.12.2026 – Januar 2027 | Weitere Funktionen und Tests (ca. ein Monat wegen der Weihnachtsferien) | geplant |
 
 ### Was schon funktioniert (Stand: 09.12.2026)
 
@@ -53,10 +54,9 @@ Alle Anforderungen mit Priorität: [Anforderungsdokument](docs/Sprint%201/anford
 
 ### Als Nächstes (Sprint 3)
 
-- Anmeldung, Registrierung und Profilseite im Frontend anbinden
-- „Mein Unternehmen“ und Businessplan mit Fortschrittsanzeige
-- Steuern und Kredite fertigstellen
-- Neue Seiten testen, QA-Report
+- Anmeldung, Registrierung, Profil, „Mein Unternehmen“ und Finanzen an das Backend anbinden
+- Alte Seiten entfernen, Design der vorhandenen Seiten vereinheitlichen
+- Demo-Ablauf testen, Zwischenpräsentation am 17.12. vorbereiten
 
 **Wichtige Termine:** 19.11. Anforderungsanalyse (erledigt) · 26.11. MVP (erledigt) · 10.12. Sprint 2 Review und Stakeholderanalyse · 17.12. Zwischenpräsentation · 28.01. Abschlusspräsentation · 31.01.2027 Beleg
 

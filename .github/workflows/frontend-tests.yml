@@ -1,0 +1,90 @@
+# Prüft das Frontend bei jedem Pull Request und jedem Push auf main:
+#   1. HTML-Validierung (kaputte Tags, doppelte IDs …)
+#   2. Linkprüfung (Links auf Dateien, die es nicht gibt)
+#   3. ESLint (Fehler im JavaScript)
+#   4. Browser-Tests mit Playwright gegen das echte Backend
+# Screenshots aller Seiten und Details zu Fehlern: im Workflow-Lauf unter "Artifacts → playwright-report".
+name: Frontend-Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "frontend-tests/**"
+      - "backend/**"
+      - ".github/workflows/frontend-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "frontend-tests/**"
+      - "backend/**"
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: frontend-tests
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v5
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend-tests/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      # Die drei schnellen Prüfungen laufen auch weiter, wenn eine davon fehlschlägt,
+      # damit alle Fehler auf einmal sichtbar sind.
+      - name: HTML prüfen (html-validate)
+        run: npm run lint:html
+
+      - name: Links prüfen
+        if: success() || failure()
+        run: npm run lint:links
+
+      - name: JavaScript prüfen (ESLint)
+        if: success() || failure()
+        run: npm run lint:js
+
+      - name: Java 21 einrichten
+        if: success() || failure()
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Backend bauen
+        if: success() || failure()
+        working-directory: backend
+        run: ./mvnw -B -q -DskipTests package
+
+      - name: Chromium für Playwright installieren
+        if: success() || failure()
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser-Tests (Playwright)
+        if: success() || failure()
+        env:
+          # Startet das gebaute JAR (schneller als spring-boot:run)
+          STARTKLAR_START_COMMAND: java -jar target/startklar-backend-*.jar
+        run: npm run test:e2e
+
+      - name: Test-Bericht hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend-tests/playwright-report/
+          retention-days: 14
