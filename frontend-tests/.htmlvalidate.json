@@ -1,0 +1,24 @@
+{
+  "$schema": "https://html-validate.org/schemas/config.json",
+  "root": true,
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-raw-characters": "off",
+    "no-trailing-whitespace": "off",
+    "no-inline-style": "off",
+    "no-implicit-button-type": "off",
+    "attribute-boolean-style": "off",
+    "attribute-empty-style": "off",
+    "void-style": "off",
+    "doctype-style": "off",
+    "prefer-native-element": "off",
+    "long-title": "off",
+
+    "autocomplete-password": "warn",
+    "unique-landmark": "warn",
+    "dialog-name": "warn",
+    "empty-heading": "warn",
+    "wcag/h32": "warn",
+    "wcag/h63": "warn"
+  }
+}
