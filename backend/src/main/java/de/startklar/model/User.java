@@ -19,6 +19,10 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String avatar;
+
     @Enumerated(EnumType.STRING)
     private Role role;
 
@@ -89,6 +93,14 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.password = passwordHash;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
     public Role getRole() {

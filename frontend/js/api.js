@@ -42,6 +42,23 @@ const Api = {
         return this.request("GET", "/auth/me");
     },
 
+    /** Aktualisiert Profildaten und Avatar des aktuellen Benutzers. */
+    async updateProfile(name, email, avatar) {
+        return this.request("PUT", "/auth/profile",
+            { name, email, avatar });
+    },
+
+    /** Ändert das Passwort des aktuellen Benutzers. */
+    async changePassword(currentPassword, newPassword) {
+        return this.request("PUT", "/auth/password",
+            { currentPassword, newPassword });
+    },
+
+    /** Löscht das Konto des aktuellen Benutzers endgültig. */
+    async deleteAccount() {
+        return this.request("DELETE", "/auth/account");
+    },
+
     // ---------------------------------------------------------------
     // Status und Stammdaten
     // ---------------------------------------------------------------
@@ -298,7 +315,6 @@ const Api = {
             throw error;
         }
 
-        // Leere Antworten (z. B. 204) ergeben null.
         const text = await response.text();
         let data = null;
 
