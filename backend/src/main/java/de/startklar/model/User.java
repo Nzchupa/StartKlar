@@ -19,8 +19,6 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    private String telefon;
-
     @Lob
     @Column(columnDefinition = "TEXT")
     private String avatar;
@@ -95,14 +93,6 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.password = passwordHash;
-    }
-
-    public String getTelefon() {
-        return telefon;
-    }
-
-    public void setTelefon(String telefon) {
-        this.telefon = telefon;
     }
 
     public String getAvatar() {

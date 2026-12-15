@@ -1,14 +1,14 @@
 /*
-- api.js – alle Anfragen an das Backend
+ * api.js – alle Anfragen an das Backend
  *
-- Nur in dieser Datei wird fetch() aufgerufen.
-- Andere Skripte benutzen die Funktionen aus dem Objekt "Api".
+ * Nur in dieser Datei wird fetch() aufgerufen.
+ * Andere Skripte benutzen die Funktionen aus dem Objekt "Api".
  *
-- Alle Pfade und Datenformate stammen aus backend/MVP-API.md.
+ * Alle Pfade und Datenformate stammen aus backend/MVP-API.md.
  *
-- Fehler:
-- error.message – verständliche Fehlermeldung
-- error.status – HTTP-Statuscode
+ * Fehler:
+ * error.message – verständliche Fehlermeldung
+ * error.status – HTTP-Statuscode
  */
 
 const Api = {
@@ -43,9 +43,9 @@ const Api = {
     },
 
     /** Aktualisiert Profildaten und Avatar des aktuellen Benutzers. */
-    async updateProfile(name, email, telefon, avatar) {
+    async updateProfile(name, email, avatar) {
         return this.request("PUT", "/auth/profile",
-            { name, email, telefon, avatar });
+            { name, email, avatar });
     },
 
     /** Ändert das Passwort des aktuellen Benutzers. */
@@ -64,16 +64,16 @@ const Api = {
     // ---------------------------------------------------------------
 
     /**
-- Fragt den Status des Backends ab.
-- @returns {Promise<{status: string, application: string}>}
+     * Fragt den Status des Backends ab.
+     * @returns {Promise<{status: string, application: string}>}
      */
     async getStatus() {
         return this.request("GET", "/status");
     },
 
     /**
-- Liefert alle Branchen.
-- @returns {Promise<Array<{value: string, label: string}>>}
+     * Liefert alle Branchen.
+     * @returns {Promise<Array<{value: string, label: string}>>}
      */
     async getIndustries() {
         return this.request("GET", "/industries");
@@ -89,17 +89,17 @@ const Api = {
     },
 
     /**
-- Liefert einen Businessplan.
-- @param {number} planId
+     * Liefert einen Businessplan.
+     * @param {number} planId
      */
     async getPlan(planId) {
         return this.request("GET", `/plans/${this.id(planId)}`);
     },
 
     /**
-- Legt einen neuen Businessplan an.
-- @param {string} name
-- @param {string} industry
+     * Legt einen neuen Businessplan an.
+     * @param {string} name
+     * @param {string} industry
      */
     async createPlan(name, industry) {
         return this.request("POST", "/plans", { name, industry });
@@ -110,19 +110,19 @@ const Api = {
     // ---------------------------------------------------------------
 
     /**
-- Liefert alle fünf Kapitel eines Plans.
-- @param {number} planId
+     * Liefert alle fünf Kapitel eines Plans.
+     * @param {number} planId
      */
     async getChapters(planId) {
         return this.request("GET", `/plans/${this.id(planId)}/chapters`);
     },
 
     /**
-- Speichert den Text eines Kapitels.
-- @param {number} planId
-- @param {string} type
-- @param {string} content
-- @param {boolean} completed
+     * Speichert den Text eines Kapitels.
+     * @param {number} planId
+     * @param {string} type
+     * @param {string} content
+     * @param {boolean} completed
      */
     async saveChapter(planId, type, content, completed) {
         return this.request("PUT",
@@ -131,9 +131,9 @@ const Api = {
     },
 
     /**
-- Merkt sich das zuletzt geöffnete Kapitel.
-- @param {number} planId
-- @param {string} type
+     * Merkt sich das zuletzt geöffnete Kapitel.
+     * @param {number} planId
+     * @param {string} type
      */
     async saveLastChapter(planId, type) {
         return this.request("PUT",
@@ -222,8 +222,8 @@ const Api = {
     // ---------------------------------------------------------------
 
     /**
-- Konten mit optionaler Suche und Filtern.
-- @param {{search?: string, role?: string, status?: string}} [filter]
+     * Konten mit optionaler Suche und Filtern.
+     * @param {{search?: string, role?: string, status?: string}} [filter]
      */
     async getAdminUsers(filter = {}) {
         return this.request("GET", "/admin/users" + this.query(filter));
@@ -253,8 +253,8 @@ const Api = {
     },
 
     /**
-- Audit-Protokoll, neueste Einträge zuerst.
-- @param {{search?: string, area?: string}} [filter]
+     * Audit-Protokoll, neueste Einträge zuerst.
+     * @param {{search?: string, area?: string}} [filter]
      */
     async getAdminAudit(filter = {}) {
         return this.request("GET", "/admin/audit" + this.query(filter));
@@ -265,17 +265,17 @@ const Api = {
     // ---------------------------------------------------------------
 
     /**
-- Macht eine ID oder einen Kapiteltyp sicher für die Adresse.
-- @param {string|number} value
+     * Macht eine ID oder einen Kapiteltyp sicher für die Adresse.
+     * @param {string|number} value
      */
     id(value) {
         return encodeURIComponent(String(value));
     },
 
     /**
-- Baut einen Query-String; leere Werte werden weggelassen.
-- { search: "lena", role: "" }  ->  "?search=lena"
-- @param {Object<string, string|undefined>} params
+     * Baut einen Query-String; leere Werte werden weggelassen.
+     * { search: "lena", role: "" }  ->  "?search=lena"
+     * @param {Object<string, string|undefined>} params
      */
     query(params) {
         const parts = Object.entries(params)
@@ -285,11 +285,11 @@ const Api = {
     },
 
     /**
-- Schickt eine Anfrage und gibt die Antwort als Objekt zurück.
+     * Schickt eine Anfrage und gibt die Antwort als Objekt zurück.
      *
-- @param {string} method
-- @param {string} path
-- @param {object} [body]
+     * @param {string} method
+     * @param {string} path
+     * @param {object} [body]
      */
     async request(method, path, body) {
 
@@ -315,7 +315,6 @@ const Api = {
             throw error;
         }
 
-        // Leere Antworten (z. B. 204) ergeben null.
         const text = await response.text();
         let data = null;
 

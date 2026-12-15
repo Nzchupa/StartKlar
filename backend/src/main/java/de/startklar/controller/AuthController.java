@@ -22,7 +22,7 @@ public class AuthController {
 
     public record RegisterRequest(String name, String email, String password) {}
     public record LoginRequest(String email, String password) {}
-    public record UpdateProfileRequest(String name, String email, String telefon, String avatar) {}
+    public record UpdateProfileRequest(String name, String email, String avatar) {}
     public record ChangePasswordRequest(String currentPassword, String newPassword) {}
 
     private final UserRepository userRepository;
@@ -133,7 +133,6 @@ public class AuthController {
 
         user.setName(req.name().trim());
         user.setEmail(newEmail);
-        user.setTelefon(req.telefon() != null ? req.telefon().trim() : null);
 
         if (req.avatar() != null) {
             user.setAvatar(req.avatar().isBlank() ? null : req.avatar());
@@ -184,8 +183,20 @@ public class AuthController {
         }
 
         Long userId = (Long) idObj;
-        if (!userRepository.existsById(userId)) {
+        Optional<User> userOpt = userRepository.findById(userId);
+        if (userOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
+        }
+
+        User user = userOpt.get();
+        if (user.getRole() != null && "ADMIN".equalsIgnoreCase(user.getRole().name())) {
+            long adminCount = userRepository.findAll().stream()
+                    .filter(u -> u.getRole() != null && "ADMIN".equalsIgnoreCase(u.getRole().name()))
+                    .count();
+            if (adminCount <= 1) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body(Map.of("message", "Der letzte Administrator kann nicht gelöscht werden."));
+            }
         }
 
         userRepository.deleteById(userId);
@@ -204,7 +215,6 @@ public class AuthController {
         map.put("id", user.getId());
         map.put("name", user.getName() != null ? user.getName() : "");
         map.put("email", user.getEmail());
-        map.put("telefon", user.getTelefon() != null ? user.getTelefon() : "");
         map.put("avatar", user.getAvatar() != null ? user.getAvatar() : "");
         map.put("role", user.getRole() != null ? user.getRole().name() : "USER");
         map.put("status", user.getStatus() != null ? user.getStatus().name() : "ACTIVE");

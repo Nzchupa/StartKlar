@@ -85,12 +85,6 @@
                    placeholder="name@beispiel.de" required>
           </div>
 
-          <div class="form-group">
-            <label for="telefon">Telefonnummer</label>
-            <input type="tel" id="telefon" name="telefon"
-                   placeholder="Telefonnummer eingeben">
-          </div>
-
           <p id="profile-feedback" role="status" style="margin-bottom: 1rem; font-size: 0.95rem; font-weight: 600;"></p>
 
           <button type="button" class="btn-primary" id="save-profile-btn">
@@ -189,7 +183,6 @@
       const vornameInput = document.getElementById("vorname");
       const nachnameInput = document.getElementById("nachname");
       const emailInput = document.getElementById("email");
-      const telefonInput = document.getElementById("telefon");
       const saveProfileBtn = document.getElementById("save-profile-btn");
       const profileFeedback = document.getElementById("profile-feedback");
 
@@ -244,7 +237,6 @@
           nachnameInput.value = "";
         }
         emailInput.value = user.email || "";
-        telefonInput.value = user.telefon || "";
         currentAvatarData = user.avatar || "";
         renderAvatar(currentAvatarData, fullName);
       }
@@ -292,14 +284,13 @@
         const nachname = nachnameInput.value.trim();
         const fullName = `${vorname} ${nachname}`.trim();
         const email = emailInput.value.trim();
-        const telefon = telefonInput.value.trim();
 
         if (!vorname || !email) {
           showMessage(feedbackTarget, "Vorname und E-Mail-Adresse sind Pflichtfelder.", true);
           return;
         }
 
-        const updatedUser = await Api.updateProfile(fullName, email, telefon, currentAvatarData);
+        const updatedUser = await Api.updateProfile(fullName, email, currentAvatarData);
         fillUserFields(updatedUser);
         showMessage(feedbackTarget, successText);
       }
