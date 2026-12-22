@@ -26,32 +26,65 @@
       <nav class="main-nav" aria-label="Hauptnavigation">
         <a href="unternehmen.html" class="active">Mein Unternehmen</a>
       </nav>
-
     </div>
   </header>
 
-  <main class="site-main">
-  <section class="container company-overview">
-    <div class="card">
-      <h1>Bitte zuerst anmelden</h1>
-      <p>
-        Dieser Bereich ist nur für angemeldete Nutzer verfügbar.
-        Melde dich an oder registriere dich, um deine Unternehmen
-        und Businesspläne zu verwalten.
-      </p>
+    <main class="site-main">
+        <!-- Gäste sehen den Hinweis, Angemeldete den Inhalt (js/auth-nav.js) -->
+        <div data-guest-only hidden>
+            <section class="container company-overview">
+              <div class="card">
+                <h1>Bitte zuerst anmelden</h1>
+                <p>
+                  Dieser Bereich ist nur für angemeldete Nutzer verfügbar.
+                  Melde dich an oder registriere dich, um deine Unternehmen
+                  und Businesspläne zu verwalten.
+                </p>
 
-      <a href="auth/login.html" class="btn-primary">
-        Jetzt anmelden
-      </a>
+                <a href="auth/login.html" class="btn-primary">
+                  Jetzt anmelden
+                </a>
 
-      <a href="auth/registrierung.html" class="btn-secondary">
-        Konto erstellen
-      </a>
-    </div>
-  </section>
-</main>
-    
+                <a href="auth/registrierung.html" class="btn-secondary">
+                  Konto erstellen
+                </a>
+              </div>
+            </section>
+        </div>
 
+        <div data-user-only hidden>
+            <section class="container company-overview">
+              <div class="company-heading">
+                <h1>Mein Unternehmen</h1>
+                <p class="lead">
+                  Verwalte deine Unternehmen und Businesspläne an einem Ort.
+                </p>
+              </div>
+
+              <section class="card businessplans-card">
+                <div class="businessplans-heading">
+                  <div>
+                    <h2>Meine Businesspläne</h2>
+                    <p class="text-muted">Deine Gründungsprojekte im Überblick.</p>
+                  </div>
+                  <span class="plan-count">0 Businesspläne</span>
+                </div>
+
+                <div class="empty-state">
+                  <div class="empty-state-icon" aria-hidden="true">+</div>
+                  <h3>Noch kein Businessplan vorhanden</h3>
+                  <p>
+                    Erstelle deinen ersten Businessplan und plane deine
+                    Gründung Schritt für Schritt.
+                  </p>
+                  <a href="unternehmensdaten.html" class="btn-primary">
+                    Neuen Businessplan anlegen →
+                  </a>
+                </div>
+              </section>
+            </section>
+        </div>
+    </main>
 
   <footer class="site-footer">
     <div class="container footer-content">
@@ -65,8 +98,11 @@
       <p class="copyright">
         &copy; 2026 StartKlar · Gruppe 5 · Hochschule Mittweida
       </p>
-      <span class="backend-status">Klick-Prototyp (Vorschau)</span>
+      <span id="backend-status" class="backend-status">Klick-Prototyp (Vorschau)</span>
     </div>
   </footer>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/auth-nav.js" defer></script>
 </body>
 </html>

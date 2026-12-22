@@ -197,9 +197,15 @@
         try {
             const user = await AdminApi.getCurrentUser();
             if (!user || user.role !== "ADMIN") {
-                // Kein Admin: zur Admin-Anmeldung (Demo-Knopf bzw. im Modus "api" Formular mit E-Mail und Passwort).
-                // TODO: Sobald pages/auth/login.html ans Backend angebunden ist (#72), im Modus "api" dorthin leiten.
-                window.location.replace("/pages/admin-demo-login.html");
+                if (AdminApi.isDemo()) {
+                    window.location.replace("/pages/admin-demo-login.html");
+                } else if (user) {
+                    // Angemeldet, aber ohne Admin-Rechte
+                    window.location.replace("/pages/unternehmen.html");
+                } else {
+                    window.location.replace("/pages/auth/login.html?weiter="
+                        + encodeURIComponent("/pages/admin.html?modus=api"));
+                }
                 return;
             }
             state.currentUser = user;

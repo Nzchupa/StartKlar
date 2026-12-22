@@ -28,6 +28,8 @@ export default [
                 ...globals.browser,
                 // aus frontend/js/api.js
                 Api: "readonly",
+                // aus frontend/js/auth-nav.js
+                AuthNav: "readonly",
                 // aus frontend/js/admin-api.js und admin-demo-data.js
                 AdminApi: "readonly",
                 AdminDemo: "readonly",
@@ -43,7 +45,7 @@ export default [
             "no-unused-vars": ["error", {
                 args: "none",
                 caughtErrors: "none",
-                varsIgnorePattern: "^(Api|AdminApi|AdminDemo|ADMIN_API_MODE|resolveAdminMode|showBackendStatus)$"
+                varsIgnorePattern: "^(Api|AuthNav|AdminApi|AdminDemo|ADMIN_API_MODE|resolveAdminMode|showBackendStatus)$"
             }],
             // Die globalen Namen oben werden in ihrer eigenen Datei definiert – das ist gewollt.
             "no-redeclare": ["error", { builtinGlobals: false }],

@@ -22,9 +22,9 @@
         <div class="container header-content">
             <a class="site-logo" href="index.html">StartKlar</a>
 
-            <nav class="main-nav">
-  <a href="index.html" class="active">Startseite</a>
-</nav>
+            <nav class="main-nav" aria-label="Hauptnavigation">
+                <a href="index.html" class="active">Startseite</a>
+            </nav>
 
             <nav class="auth-nav" aria-label="Benutzerkonto">
                 <a href="pages/auth/registrierung.html">Registrieren</a>
@@ -46,14 +46,13 @@
                     deinem Businessplan – ganz ohne komplizierte Excel-Tabellen.
                 </p>
 
-                <div class="hero-actions">
-    <a href="pages/auth/registrierung.html" class="btn-primary">
-        Kostenlos registrieren
-    </a>
-    <a href="pages/auth/login.html" class="btn-secondary">
-        Bereits registriert? Login
-    </a>
-</div>
+                <div class="hero-actions" data-guest-only>
+                    <a href="pages/auth/registrierung.html" class="btn-primary">Kostenlos registrieren</a>
+                    <a href="pages/auth/login.html" class="btn-secondary">Bereits registriert? Login</a>
+                </div>
+                <div class="hero-actions" data-user-only hidden>
+                    <a href="pages/unternehmen.html" class="btn-primary">Zu meinen Businessplänen &rarr;</a>
+                </div>
             </div>
         </section>
 
@@ -111,5 +110,6 @@
     </footer>
 <script src="js/api.js"></script>
 <script src="js/main.js"></script>
+<script src="js/auth-nav.js"></script>
 </body>
 </html>
