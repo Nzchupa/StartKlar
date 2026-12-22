@@ -48,7 +48,7 @@ public class AuthController {
         User user = new User();
         user.setName(req.name().trim());
         user.setEmail(normalizedEmail);
-        user.setPassword(passwordEncoder.encode(req.password()));
+        user.setPasswordHash(passwordEncoder.encode(req.password()));
         user.setCreatedAt(LocalDateTime.now());
         user.setLastLoginAt(LocalDateTime.now());
 
@@ -75,7 +75,7 @@ public class AuthController {
 
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            String storedPassword = user.getPassword();
+            String storedPassword = user.getPasswordHash();
             boolean matches = storedPassword != null && (
                     storedPassword.equals(password) ||
                     (storedPassword.startsWith("$2") && passwordEncoder.matches(password, storedPassword))
@@ -160,7 +160,7 @@ public class AuthController {
         }
 
         User user = userOpt.get();
-        String storedPassword = user.getPassword();
+        String storedPassword = user.getPasswordHash();
         boolean matches = storedPassword != null && (
                 storedPassword.equals(req.currentPassword()) ||
                 (storedPassword.startsWith("$2") && passwordEncoder.matches(req.currentPassword(), storedPassword))
@@ -170,7 +170,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", "Aktuelles Passwort ist falsch."));
         }
 
-        user.setPassword(passwordEncoder.encode(req.newPassword()));
+        user.setPasswordHash(passwordEncoder.encode(req.newPassword()));
         userRepository.save(user);
         return ResponseEntity.ok(Map.of("message", "Passwort erfolgreich geändert."));
     }
