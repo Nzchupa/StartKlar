@@ -59,6 +59,15 @@ const Api = {
         return this.request("DELETE", "/auth/account");
     },
 
+    /**
+     * Liefert die Demo-Zugänge für die Login-Seite.
+     * Ist der Demo-Modus im Backend ausgeschaltet, kommt Fehler 404.
+     * @returns {Promise<Array<{name: string, email: string, password: string, role: string, locked: boolean}>>}
+     */
+    async getDemoAccounts() {
+        return this.request("GET", "/demo/accounts");
+    },
+
     // ---------------------------------------------------------------
     // Status und Stammdaten
     // ---------------------------------------------------------------
