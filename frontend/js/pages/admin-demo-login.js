@@ -3,9 +3,7 @@
  *
  * @author Nazar Chuprii
  *
- * Wird auf zwei Seiten benutzt:
- *   - pages/admin-demo-login.html  (Anmeldeseite des Admin-Bereichs)
- *   - pages/auth/login.html        (kleiner Demo-Knopf unter dem normalen Login)
+ * Wird nur auf pages/admin-demo-login.html benutzt. Der normale Login ist pages/auth/login.html.
  *
  * Demo-Modus:  Knopf id="demo-login-button" meldet den Demo-Admin an (kein Passwort, kein Backend).
  * Modus "api": Formular id="admin-login-form" meldet über das Backend an (Api.login)
@@ -16,7 +14,7 @@
  *   data-demo-off    nur im Modus "api" sichtbar
  *   data-demo-error  Platz für Fehlermeldungen
  *
- * Wird gelöscht, sobald pages/auth/login.html ans Backend angebunden ist (#72).
+ * Entfällt zusammen mit dem Demo-Modus (siehe frontend/ADMIN.md).
  */
 
 document.addEventListener("DOMContentLoaded", () => {

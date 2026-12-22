@@ -62,8 +62,18 @@ Der klickbare Entwurf für die Präsentation wird direkt als Seiten in `pages/` 
 vorerst mit Beispieldaten. Später werden die Beispieldaten durch echte Daten aus dem
 Backend ersetzt. So muss nichts doppelt gebaut werden.
 
+## Anmeldestatus auf einer Seite
+
+`js/auth-nav.js` (nach `api.js` einbinden) baut den Header passend zum angemeldeten Konto.
+
+| Im HTML | Wirkung |
+|---|---|
+| `<div data-guest-only hidden>` | nur für Gäste sichtbar |
+| `<div data-user-only hidden>` | nur für Angemeldete sichtbar |
+| `<body data-login-required>` | Gäste kommen zum Login und danach zurück |
+
 ## Admin-Bereich
 
-Der Admin-Bereich (`pages/admin.html`) läuft vorerst im Demo-Modus mit Beispieldaten:
-**http://localhost:8080/pages/admin-demo-login.html** öffnen und „Als Admin anmelden (Demo)“ klicken.
+Mit echten Daten: auf **http://localhost:8080/pages/auth/login.html** den Demo-Zugang „Admin“ anklicken und anmelden.
+Nur mit Beispieldaten im Browser: **http://localhost:8080/pages/admin-demo-login.html**.
 Aufbau, Schnittstelle zum Backend und Umstellung vom Demo-Modus: [ADMIN.md](ADMIN.md).
