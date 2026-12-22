@@ -20,7 +20,8 @@
 
     <main class="site-main">
         <div class="container">
-            <h1>Dein Businessplan</h1>
+            <p><a href="unternehmen.html">&larr; Zurück zu meinen Businessplänen</a></p>
+            <h1 id="plan-title">Dein Businessplan</h1>
             <p>Bearbeite deinen Businessplan Schritt für Schritt.</p>
 
             <nav aria-label="Kapitel-Navigation">
@@ -33,11 +34,11 @@
                 </ol>
             </nav>
 
-            <section id="chapter-content" aria-live="polite">
+            <section id="chapter-content">
                 <h2 id="chapter-title">Geschäftsidee</h2>
 
                 <label for="chapter-input" id="chapter-label">Beschreibe deine Geschäftsidee:</label>
-                <textarea id="chapter-input" rows="8"></textarea>
+                <textarea id="chapter-input" rows="8" maxlength="20000" disabled></textarea>
 
                 <details>
                     <summary>Hilfetext und Beispiel anzeigen</summary>
@@ -52,15 +53,15 @@
             </section>
 
             <div class="chapter-actions">
-                <button type="button" id="previous-button" disabled>
+                <button type="button" id="previous-button" class="btn-secondary" disabled>
                     Zurück
                 </button>
-                <button type="button" id="next-button">
+                <button type="button" id="next-button" class="btn-primary" disabled>
                     Weiter
                 </button>
             </div>
 
-            <p id="save-status" role="status" aria-live="polite"></p>
+            <p id="save-status" role="status"></p>
         </div>
     </main>
 

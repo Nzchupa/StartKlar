@@ -496,3 +496,19 @@ body {
 .auth-nav__logout:hover {
     color: var(--color-primary);
 }
+
+/* Schmale Bildschirme: Navigation unter das Logo statt über den Rand hinaus */
+@media (max-width: 760px) {
+    .site-header .header-content {
+        flex-wrap: wrap;
+    }
+
+    .auth-nav {
+        gap: 0.1rem;
+    }
+
+    .auth-nav a:not(.profile-avatar),
+    .auth-nav__logout {
+        padding-inline: 0.55rem;
+    }
+}

@@ -160,6 +160,9 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--color-success-border);
 }
 
+#login-form, #register-form { margin-bottom: var(--space-l); }
+.company-overview .card + p { margin-top: var(--space-l); }
+
 /* Login-Seite: Demo-Zugänge zum Anklicken */
 .demo-accounts {
   margin-block: var(--space-xl);
@@ -191,3 +194,29 @@ input:focus, select:focus, textarea:focus {
   font-weight: 400;
   overflow-wrap: anywhere;
 }
+
+/* Mein Unternehmen: Liste und Formular */
+.plan-list { margin: var(--space-l) 0; padding: 0; list-style: none; }
+.plan-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  margin: 0;
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-border);
+}
+.plan-list a { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.plan-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: var(--space-m);
+}
+
+/* Kapitel-Seite */
+#chapter-list [aria-current="step"] { color: var(--color-primary); font-weight: var(--font-weight-bold); }
+.chapter-actions { display: flex; gap: var(--space-s); margin-block: var(--space-l); }
+
+/* Zurückhaltender Text */
+.text-muted { color: var(--color-text-muted); }
