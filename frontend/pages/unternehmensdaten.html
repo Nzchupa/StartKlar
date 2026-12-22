@@ -40,44 +40,28 @@
         </div>
     </header>
 
-    <main class="site-main">
-        <div class="container">
-            <h1>1. Unternehmensdaten</h1>
-            <p>Bitte geben Sie die grundlegenden Informationen zu Ihrem Unternehmen ein.</p>
-
-            <form>
-                <div class="form-group">
-                    <label for="company-name">Unternehmensname *</label>
-                    <input type="text" id="company-name" placeholder="z. B. TechStart GmbH" value="TechStart Solutions">
-                </div>
-
-                <div class="form-group">
-                    <label for="legal-form">Rechtsform</label>
-                    <select id="legal-form">
-                        <option>Einzelunternehmen</option>
-                        <option selected>GmbH</option>
-                        <option>UG (haftungsbeschränkt)</option>
-                        <option>GbR</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="industry">Branche</label>
-                    <input type="text" id="industry" placeholder="z. B. Softwareentwicklung / Gastronomie" value="IT & Webentwicklung">
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Geschäftsidee / Beschreibung *</label>
-                    <textarea id="description" rows="4" placeholder="Beschreiben Sie kurz Ihr Vorhaben...">Entwicklung einer digitalen Plattform zur einfachen Erstellung von Businessplänen für Gründer.</textarea>
-                </div>
-
-                <div class="btn-group">
-                    <a href="../index.html" class="btn btn-secondary">&larr; Zurück</a>
-                    <a href="kosten-umsatz.html" class="btn btn-primary">Weiter zu Kosten & Umsatz &rarr;</a>
-                </div>
-            </form>
+  <main class="site-main">
+    <div class="container">
+        <div class="card">
+            <h1>Bitte zuerst anmelden</h1>
+            <p>
+                Die Eingabe deiner Unternehmensdaten ist nur für
+                angemeldete Nutzer verfügbar.
+                Melde dich an oder registriere dich, um deinen
+                Businessplan zu erstellen.
+            </p>
+            <div class="btn-group">
+                <a href="auth/login.html" class="btn btn-primary">
+                    Jetzt anmelden
+                </a>
+                <a href="auth/registrierung.html" class="btn btn-secondary">
+                    Konto erstellen
+                </a>
+            </div>
         </div>
-    </main>
+    </div>
+</main>
+          
 
     <footer class="site-footer">
         <div class="container">
