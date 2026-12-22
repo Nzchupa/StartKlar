@@ -142,3 +142,52 @@ input:focus, select:focus, textarea:focus {
   .kpi-grid { grid-template-columns: 1fr; }
   .btn-group > a, .btn-group > button { flex: 1 1 auto; }
 }
+
+/* Hinweise und Fehlermeldungen in Formularen */
+.notice {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.notice--error {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+  border-color: currentColor;
+}
+.notice--success {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-color: var(--color-success-border);
+}
+
+/* Login-Seite: Demo-Zugänge zum Anklicken */
+.demo-accounts {
+  margin-block: var(--space-xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--color-border);
+}
+.demo-account-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-s);
+}
+.demo-account {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  text-align: left;
+}
+.demo-account:hover, .demo-account[aria-pressed="true"] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+.demo-account__role { color: var(--color-primary); font-size: var(--font-size-xs); }
+.demo-account__email {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

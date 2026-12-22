@@ -28,58 +28,38 @@
             <p>Melden Sie sich an, um Ihren Businessplan weiterzuführen.</p>
 
             <!-- Anmeldung über das Backend: js/pages/login.js (Admins kommen direkt in den Admin-Bereich) -->
+            <p id="login-notice" class="notice notice--success" role="status" hidden></p>
+
             <form id="login-form" novalidate>
                 <p>
                     <label for="email">E-Mail-Adresse</label><br>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="username" required>
                 </p>
 
                 <p>
                     <label for="password">Passwort</label><br>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
                 </p>
 
-                <button type="submit">Login</button>
-                <p id="login-error" role="alert" hidden></p>
+                <p id="login-error" class="notice notice--error" role="alert" hidden></p>
+                <button type="submit" class="btn-primary">Login</button>
             </form>
 
             <p>Noch kein Konto?
                 <a href="registrierung.html">Jetzt registrieren</a>
             </p>
 
-            <!--
-              Demo-Anmeldung für den Admin-Bereich (@author Nazar Chuprii)
-              Meldet ohne Backend einen Demo-Admin an (Beispieldaten im Browser).
-              Wird nur angezeigt, wenn js/admin-api.js im Demo-Modus läuft.
-              Wenn der Demo-Modus entfernt wird: diesen Block sowie admin-demo-data.js,
-              admin-api.js und admin-demo-login.js unten entfernen.
-            -->
-            <p data-demo-only hidden>
-                <button type="button" class="btn-secondary" id="demo-login-button">Als Admin anmelden (Demo)</button>
-            </p>
-            <p data-demo-error hidden></p>
+            <!-- Demo-Zugänge: js/pages/login.js lädt sie vom Backend. Ist der Demo-Modus aus, bleibt der Bereich verborgen. -->
+            <section id="demo-accounts" class="demo-accounts" aria-labelledby="demo-accounts-title" hidden>
+                <h2 id="demo-accounts-title">Demo-Zugänge</h2>
+                <p class="text-muted">Ein Klick füllt E-Mail und Passwort aus. Danach auf „Login“ klicken.</p>
+                <div id="demo-account-list" class="demo-account-list"></div>
+            </section>
 
             <p><a href="../../index.html">Zurück zur Startseite</a></p>
         </div>
     </main>
-<script>
-  document.querySelector('form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-
-    if (res.ok) {
-      window.location.href = '../../index.html';
-    } else {
-      alert('E-Mail oder Passwort falsch.');
-    }
-  });
-</script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/pages/login.js" defer></script>
 </body>
 </html>
