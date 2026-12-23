@@ -451,3 +451,64 @@ body {
     }
 }
 
+/* Startseite – Knöpfe im Hero-Bereich */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+}
+
+/* Anmeldestatus im Header (js/auth-nav.js) */
+.auth-nav a[aria-current="page"]:not(.profile-avatar) {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+.auth-nav .profile-avatar {
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--color-primary);
+    border-radius: 50%;
+}
+
+.auth-nav .profile-avatar:hover {
+    color: var(--color-surface);
+    background: var(--color-primary);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.auth-nav__logout {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.85rem;
+    color: var(--color-text-muted);
+    background: transparent;
+    font-size: var(--font-size-small);
+    font-weight: 600;
+}
+
+.auth-nav__logout:hover {
+    color: var(--color-primary);
+}
+
+/* Schmale Bildschirme: Navigation unter das Logo statt über den Rand hinaus */
+@media (max-width: 760px) {
+    .site-header .header-content {
+        flex-wrap: wrap;
+    }
+
+    .auth-nav {
+        gap: 0.1rem;
+    }
+
+    .auth-nav a:not(.profile-avatar),
+    .auth-nav__logout {
+        padding-inline: 0.55rem;
+    }
+}

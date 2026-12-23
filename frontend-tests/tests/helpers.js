@@ -37,13 +37,17 @@ export function newCredentials() {
 }
 
 /**
- * Registriert ein neues Konto über die API. Danach ist der Tab angemeldet.
+ * Registriert ein neues Konto über die API und meldet es an. Danach ist der Tab angemeldet.
  * @returns {Promise<{name: string, email: string, password: string}>}
  */
 export async function registerUser(page) {
     const credentials = newCredentials();
     const response = await page.request.post("/api/auth/register", { data: credentials });
     expect(response.status(), "Registrierung über die API").toBe(201);
+    const login = await page.request.post("/api/auth/login", {
+        data: { email: credentials.email, password: credentials.password }
+    });
+    expect(login.status(), "Anmeldung über die API").toBe(200);
     return credentials;
 }
 

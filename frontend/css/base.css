@@ -3,6 +3,9 @@
  */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* hidden gilt immer, auch wenn eine Klasse display: flex oder grid setzt */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {

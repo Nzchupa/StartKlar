@@ -24,10 +24,6 @@ test.describe("angemeldet", () => {
 });
 
 test.describe("als Gast", () => {
-    // TODO: aktivieren (fixme entfernen), sobald die Gäste-Ansicht umgesetzt ist (PR #110).
-    // Diese Tests beschreiben, wie es fertig aussehen soll.
-    test.fixme();
-
     for (const url of PROTECTED_PAGES) {
         test(`${url} zeigt Gästen den Anmelde-Hinweis`, async ({ page }) => {
             await page.goto(url);

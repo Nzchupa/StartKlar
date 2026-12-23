@@ -27,23 +27,25 @@
             <h1>Konto erstellen</h1>
             <p>Registrieren Sie sich, um Ihren Businessplan zu erstellen.</p>
 
-            <form>
+            <form id="register-form" novalidate>
                 <p>
                     <label for="name">Vor- und Nachname</label><br>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" autocomplete="name" maxlength="200" required>
                 </p>
 
                 <p>
                     <label for="email">E-Mail-Adresse</label><br>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </p>
 
                 <p>
                     <label for="password">Passwort</label><br>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" required>
+                    <small id="password-hint" class="text-muted">Mindestens 8 Zeichen</small>
                 </p>
 
-                <button type="submit">Registrieren</button>
+                <p id="register-error" class="notice notice--error" role="alert" hidden></p>
+                <button type="submit" class="btn-primary">Registrieren</button>
             </form>
 
             <p>Schon ein Konto?
@@ -53,26 +55,8 @@
             <p><a href="../../index.html">Zurück zur Startseite</a></p>
         </div>
     </main>
-<script>
-  document.querySelector('form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-
-    const res = await fetch('http://localhost:8080/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password })
-    });
-
-    if (res.ok) {
-      alert('Konto erfolgreich erstellt!');
-      window.location.href = 'login.html';
-    } else {
-      alert('Fehler bei der Registrierung');
-    }
-  });
-</script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth-nav.js" defer></script>
+    <script src="/js/pages/registrierung.js" defer></script>
 </body>
 </html>

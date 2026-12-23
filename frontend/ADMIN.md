@@ -25,24 +25,16 @@ Rollen und Regeln: `docs/Sprint 1/Benutzerrollen.md`.
 
 ### API-Modus (echtes Backend)
 
-1. Backend mit erstem Admin starten (Zugangsdaten nur als Umgebungsvariablen, nie ins Repository):
-   ```bash
-   cd backend
-   STARTKLAR_ADMIN_EMAIL=admin@startklar.de STARTKLAR_ADMIN_PASSWORD='Admin1234!' ./mvnw spring-boot:run
-   ```
-   PowerShell:
-   ```powershell
-   $env:STARTKLAR_ADMIN_EMAIL="admin@startklar.de"; $env:STARTKLAR_ADMIN_PASSWORD="Admin1234!"; .\mvnw.cmd spring-boot:run
-   ```
-2. **http://localhost:8080/pages/admin.html?modus=api** öffnen → Weiterleitung zur Admin-Anmeldung →
-   mit diesen Zugangsdaten anmelden. Konten ohne Admin-Rolle werden abgewiesen.
+1. Backend starten. Der Demo-Admin wird automatisch angelegt (`startklar.demo.enabled=true`).
+   Ein eigener erster Admin geht über Umgebungsvariablen: siehe `backend/README.md`, „Admin-Bereich“.
+2. **http://localhost:8080/pages/auth/login.html** öffnen, den Demo-Zugang „Admin“ anklicken und anmelden →
+   der Admin-Bereich öffnet sich mit `?modus=api`. Konten ohne Admin-Rolle landen bei „Mein Unternehmen“.
 3. Zum Testen weiterer Konten: über `/pages/auth/registrierung.html` bzw. `POST /api/auth/register`
    registrieren (oder den Demo-Nutzer `demo@startklar.de` nehmen) und im Admin-Bereich sperren, zum Admin machen, löschen.
 
 ### Demo-Modus (ohne Backend)
 
 1. Backend starten (`backend/README.md`), dann im Browser öffnen:
-   **http://localhost:8080/pages/auth/login.html** (kleiner Knopf unter dem Login) oder
    **http://localhost:8080/pages/admin-demo-login.html**
 2. „Als Admin anmelden (Demo)“ klicken – es wird kein Passwort benötigt.
 3. Der Admin-Bereich öffnet sich unter **http://localhost:8080/pages/admin.html** – zuerst **leer**
@@ -76,7 +68,7 @@ Für die Beispieldaten ist **kein Backend nötig** – sie entstehen im Browser 
 | `css/admin.css` | Gestaltung, nur Variablen aus `variables.css`, Klassen mit `admin-` | bleibt |
 | `js/admin-api.js` | **einzige** Datenschicht der Seite (`AdminApi`), Modus „demo“ oder „api“; im Modus „api“ ruft sie die Admin-Funktionen aus `api.js` auf | bleibt (oder Aufrufe direkt auf `Api.` umstellen) |
 | `js/admin-demo-data.js` | Beispieldaten und Regeln für den Demo-Modus | **löschen** |
-| `pages/admin-demo-login.html`, `js/pages/admin-demo-login.js` | Demo-Anmeldung per Klick (auch für den Knopf auf `pages/auth/login.html`) | **löschen** |
+| `pages/admin-demo-login.html`, `js/pages/admin-demo-login.js` | Demo-Anmeldung per Klick | **löschen** |
 
 Die Admin-Funktionen in `api.js` (`getAdminUsers`, `setAdminUserRole` …) gibt es nur für Endpunkte, die im Backend
 wirklich existieren – das prüft `ApiJsContractTest`. Fehlende Bereiche meldet `admin-api.js` mit Fehler 501.
@@ -142,12 +134,10 @@ Die Seite sperrt die Knöpfe nur zur Übersicht – entscheidend ist das Backend
 ## Demo-Modus entfernen (wenn alles im Backend ist)
 
 1. Demo-Dateien löschen: `js/admin-demo-data.js`, `pages/admin-demo-login.html`, `js/pages/admin-demo-login.js`,
-   die `<script src="/js/admin-demo-data.js">`-Zeile in `pages/admin.html` sowie in `pages/auth/login.html`
-   den markierten Block „Demo-Anmeldung für den Admin-Bereich“ und die vier Skripte am Seitenende.
+   die `<script src="/js/admin-demo-data.js">`-Zeile in `pages/admin.html`.
    Die Demo-Leiste in `admin.html` (`#demo-banner`) und die Funktionen `updateDemoBanner`/`toggleSampleData`
    in `admin.js` können dann ebenfalls entfallen.
-2. In `js/pages/admin.js` die Weiterleitung prüfen: ohne Admin-Rechte → `/pages/auth/login.html` (sobald dort angebunden, #72).
-3. Für Admins einen Link „Admin“ im Header der übrigen Seiten ergänzen (nur sichtbar, wenn `role === "ADMIN"`).
+2. In `js/pages/admin.js` den Zweig `AdminApi.isDemo()` bei der Weiterleitung entfernen.
 
 ---
 

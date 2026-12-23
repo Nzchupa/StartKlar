@@ -3,6 +3,7 @@ package de.startklar.model;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+/** Benutzerkonto. Das Passwort wird nur als bcrypt-Hash gespeichert. */
 @Entity
 @Table(name = "users")
 public class User {
@@ -16,18 +17,19 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
+    /** bcrypt-Hash, niemals das Klartext-Passwort. */
     @Column(nullable = false)
-    private String password;
+    private String passwordHash;
 
     @Lob
     @Column(columnDefinition = "TEXT")
     private String avatar;
 
     @Enumerated(EnumType.STRING)
-    private Role role;
+    private Role role = Role.USER;
 
     @Enumerated(EnumType.STRING)
-    private UserStatus status;
+    private UserStatus status = UserStatus.ACTIVE;
 
     private LocalDateTime createdAt;
 
@@ -37,19 +39,19 @@ public class User {
         this.createdAt = LocalDateTime.now();
     }
 
-    public User(String name, String email, String password) {
+    public User(String name, String email, String passwordHash) {
         this.name = name;
         this.email = email;
-        this.password = password;
+        this.passwordHash = passwordHash;
         this.role = Role.USER;
         this.status = UserStatus.ACTIVE;
         this.createdAt = LocalDateTime.now();
     }
 
-    public User(String name, String email, String password, Role role, UserStatus status) {
+    public User(String name, String email, String passwordHash, Role role, UserStatus status) {
         this.name = name;
         this.email = email;
-        this.password = password;
+        this.passwordHash = passwordHash;
         this.role = role;
         this.status = status;
         this.createdAt = LocalDateTime.now();
@@ -79,20 +81,12 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
     public String getPasswordHash() {
-        return password;
+        return passwordHash;
     }
 
     public void setPasswordHash(String passwordHash) {
-        this.password = passwordHash;
+        this.passwordHash = passwordHash;
     }
 
     public String getAvatar() {

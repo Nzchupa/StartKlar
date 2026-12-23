@@ -77,6 +77,9 @@ Die Authentifizierung erfolgt über die REST-Schnittstelle `/api/auth`.
 | POST | `/api/auth/login` | `{"email":"max@example.de","password":"Test1234!"}` | 200 – Benutzerdaten |
 | POST | `/api/auth/logout` | – | 204 – No Content |
 | GET | `/api/auth/me` | – | 200 – Benutzerdaten |
+| PUT | `/api/auth/profile` | `{"name":"Max","email":"max@example.de","avatar":""}` | 200 – Benutzerdaten |
+| PUT | `/api/auth/password` | `{"currentPassword":"Test1234!","newPassword":"Neu12345!"}` | 200 – Bestätigung |
+| DELETE | `/api/auth/account` | – | 204 – No Content |
 
 ### Registrierung
 
@@ -238,24 +241,24 @@ Beispiele:
 
 Die DTO-Definitionen befinden sich in `AuthDtos.java`.
 
-## Demo-Benutzer
+## Demo-Zugänge
 
-Beim Start des Backends wird automatisch ein Demo-Benutzer
-erstellt, sofern dieser noch nicht existiert.
+Mit `startklar.demo.enabled=true` (Standard in `application.properties`) legt das Backend
+beim Start fehlende Demo-Konten an. Die Login-Seite zeigt sie zum Anklicken.
 
-| Feld | Wert |
-|---|---|
-| Name | Demo User |
-| E-Mail | demo@startklar.de |
-| Passwort | Demo1234! |
-| Rolle | USER |
-| Status | ACTIVE |
+| Rolle | E-Mail | Passwort |
+|---|---|---|
+| Admin | admin@startklar.de | Admin1234! |
+| Benutzer | demo@startklar.de | Demo1234! |
+| Benutzer | anna.schmidt@startklar.de | Anna1234! |
+| Benutzer | max.mueller@startklar.de | Max12345! |
+| Benutzer (gesperrt) | gesperrt@startklar.de | Gesperrt1! |
 
-Der Demo-Benutzer ist ausschließlich für lokale Entwicklungs-
-und Testzwecke vorgesehen.
+GET `/api/demo/accounts` liefert die Liste (`name`, `email`, `password`, `role`, `locked`).
 
-Vor einem produktiven Einsatz muss die automatische Erstellung
-des Demo-Benutzers deaktiviert werden.
+Die Konten sind nur für lokale Entwicklung und Präsentationen gedacht. Vor einem echten
+Einsatz `startklar.demo.enabled=false` setzen und vorhandene Demo-Konten löschen.
+Der Endpunkt antwortet dann mit 404.
 
 ## Frontend-Anbindung
 
@@ -267,6 +270,10 @@ Die Funktionen befinden sich in `frontend/js/api.js`.
 | `login(email, password)` | POST `/api/auth/login` |
 | `logout()` | POST `/api/auth/logout` |
 | `getCurrentUser()` | GET `/api/auth/me` |
+| `updateProfile(name, email, avatar)` | PUT `/api/auth/profile` |
+| `changePassword(currentPassword, newPassword)` | PUT `/api/auth/password` |
+| `deleteAccount()` | DELETE `/api/auth/account` |
+| `getDemoAccounts()` | GET `/api/demo/accounts` |
 
 ## Testablauf – Businessplan
 
@@ -292,7 +299,7 @@ Die Funktionen befinden sich in `frontend/js/api.js`.
 10. Anmeldung mit dem Demo-Benutzer prüfen: 200.
 
 Automatisierte Authentifizierungstests befinden sich
-in `AuthControllerTest.java`.
+in `AuthControllerTest.java`, `AuthAccountTest.java` und `DemoControllerTest.java`.
 
 ## Datenbank und Persistenz
 

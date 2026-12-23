@@ -236,25 +236,14 @@ Weitere Fehlermeldungen:
 - `Dieses Konto ist gesperrt.`
 - `Nicht angemeldet.`
 
-## Demo-Benutzer
+## Demo-Zugänge
 
-Beim Start der Anwendung wird automatisch ein Demo-Benutzer erstellt,
-sofern die E-Mail-Adresse noch nicht registriert ist.
+Beim Start legt das Backend fehlende Demo-Konten an: einen Admin, drei Benutzer und ein gesperrtes Konto.
+Die Login-Seite zeigt sie zum Anklicken. Alle Zugangsdaten: [MVP-API.md](MVP-API.md#demo-zugänge).
 
-| Feld | Wert |
-| --- | --- |
-| Name | Demo User |
-| E-Mail | demo@startklar.de |
-| Passwort | Demo1234! |
-| Rolle | USER |
-| Status | ACTIVE |
-
-Der Demo-Benutzer ist ausschließlich für Entwicklungs- und Testzwecke vorgesehen.
-
-Bei einem Neustart wird kein zweites Konto mit derselben E-Mail-Adresse angelegt.
-
-Vor einem produktiven Einsatz muss die automatische Erstellung
-des Demo-Benutzers deaktiviert werden.
+Ausschalten: `startklar.demo.enabled=false` in `application.properties`. Vor einem echten Einsatz
+ist das Pflicht, denn die Passwörter sind öffentlich bekannt. Schon angelegte Demo-Konten bleiben
+dabei bestehen und müssen gelöscht werden.
 
 ## Frontend-Anbindung
 
@@ -311,6 +300,16 @@ Tests ausführen:
 | `403 Forbidden` | Das Benutzerkonto ist gesperrt. |
 | `409 Conflict` | Die E-Mail-Adresse ist bereits registriert. |
 
+### Datenbankfehler nach einem `git pull`
+
+Meldet das Backend `Column ... not found` oder `NULL not allowed for column ...`, passt die lokale
+Datenbank nicht mehr zum Code. `spring.jpa.hibernate.ddl-auto=update` ergänzt nur neue Spalten,
+benennt aber keine um und löscht keine.
+
+Lösung: Backend stoppen, den Ordner `.startklar` im Benutzerordner löschen (Windows:
+`C:\Users\<Name>\.startklar`) und das Backend neu starten. **Alle lokalen Konten und Pläne gehen
+dabei verloren**, die Demo-Konten entstehen neu.
+
 ## Admin-Bereich (@author Nazar Chuprii)
 
 Nur für angemeldete Admins: ohne Anmeldung **401**, ohne Admin-Rolle oder gesperrt **403** (NFA-20).
@@ -327,17 +326,19 @@ Code: `AdminController`, `AdminService`, `AuditService`, `AdminInitializer`; Tes
 
 Regeln: eigenes Konto nicht sperren/löschen, eigene Rolle nicht ändern (400); letzter Admin bleibt (409); jede Änderung landet im Audit-Protokoll.
 
-**Erster Admin** – wird beim Start angelegt, wenn diese Umgebungsvariablen gesetzt sind (nie ins Repository schreiben):
+Für die Entwicklung reicht der Demo-Admin (siehe „Demo-Zugänge“).
+
+**Eigener erster Admin** – wird beim Start angelegt, wenn diese Umgebungsvariablen gesetzt sind (nie ins Repository schreiben):
 
 ```bash
-STARTKLAR_ADMIN_EMAIL=admin@startklar.de STARTKLAR_ADMIN_PASSWORD='Admin1234!' ./mvnw spring-boot:run
+STARTKLAR_ADMIN_EMAIL=chef@example.de STARTKLAR_ADMIN_PASSWORD='...' ./mvnw spring-boot:run
 ```
 
 PowerShell (Variablen gelten, solange das Fenster offen ist):
 
 ```powershell
-$env:STARTKLAR_ADMIN_EMAIL = "admin@startklar.de"
-$env:STARTKLAR_ADMIN_PASSWORD = "Admin1234!"
+$env:STARTKLAR_ADMIN_EMAIL = "chef@example.de"
+$env:STARTKLAR_ADMIN_PASSWORD = "..."
 .\mvnw.cmd spring-boot:run
 ```
 

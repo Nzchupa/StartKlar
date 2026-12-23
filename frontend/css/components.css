@@ -142,3 +142,81 @@ input:focus, select:focus, textarea:focus {
   .kpi-grid { grid-template-columns: 1fr; }
   .btn-group > a, .btn-group > button { flex: 1 1 auto; }
 }
+
+/* Hinweise und Fehlermeldungen in Formularen */
+.notice {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.notice--error {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+  border-color: currentColor;
+}
+.notice--success {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-color: var(--color-success-border);
+}
+
+#login-form, #register-form { margin-bottom: var(--space-l); }
+.company-overview .card + p { margin-top: var(--space-l); }
+
+/* Login-Seite: Demo-Zugänge zum Anklicken */
+.demo-accounts {
+  margin-block: var(--space-xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--color-border);
+}
+.demo-account-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-s);
+}
+.demo-account {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  text-align: left;
+}
+.demo-account:hover, .demo-account[aria-pressed="true"] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+.demo-account__role { color: var(--color-primary); font-size: var(--font-size-xs); }
+.demo-account__email {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Mein Unternehmen: Liste und Formular */
+.plan-list { margin: var(--space-l) 0; padding: 0; list-style: none; }
+.plan-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  margin: 0;
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-border);
+}
+.plan-list a { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.plan-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: var(--space-m);
+}
+
+/* Kapitel-Seite */
+#chapter-list [aria-current="step"] { color: var(--color-primary); font-weight: var(--font-weight-bold); }
+.chapter-actions { display: flex; gap: var(--space-s); margin-block: var(--space-l); }
+
+/* Zurückhaltender Text */
+.text-muted { color: var(--color-text-muted); }

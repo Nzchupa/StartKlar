@@ -1,225 +1,131 @@
 package de.startklar.controller;
 
+import de.startklar.dto.AuthDtos.ChangePasswordRequest;
+import de.startklar.dto.AuthDtos.LoginRequest;
+import de.startklar.dto.AuthDtos.MessageResponse;
+import de.startklar.dto.AuthDtos.RegisterRequest;
+import de.startklar.dto.AuthDtos.UpdateProfileRequest;
+import de.startklar.dto.AuthDtos.UserResponse;
 import de.startklar.model.User;
-import de.startklar.repository.UserRepository;
+import de.startklar.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDateTime;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Optional;
-
+/**
+ * REST-Endpunkte für Registrierung, Anmeldung und das eigene Konto.
+ *
+ * <p>Der Controller kümmert sich nur um HTTP und die Sitzung. Alle Regeln stehen im
+ * {@link AuthService}; Fehler wandelt der GlobalExceptionHandler in JSON-Antworten um.</p>
+ */
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
 
+    /** Name des Sitzungsattributs mit der ID des angemeldeten Kontos. */
     public static final String USER_ID = "USER_ID";
 
-    public record RegisterRequest(String name, String email, String password) {}
-    public record LoginRequest(String email, String password) {}
-    public record UpdateProfileRequest(String name, String email, String avatar) {}
-    public record ChangePasswordRequest(String currentPassword, String newPassword) {}
+    private final AuthService authService;
 
-    private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-
-    public AuthController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    /**
+     * Erstellt den Controller.
+     * @param authService Geschäftslogik der Authentifizierung
+     */
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
+    /**
+     * Legt ein Konto an. Danach muss man sich separat anmelden.
+     * @param request Name, E-Mail und Passwort
+     * @return neues Konto
+     */
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody RegisterRequest req, HttpSession session) {
-        if (req.name() == null || req.name().isBlank()
-                || req.email() == null || req.email().isBlank() || !req.email().contains("@")
-                || req.password() == null || req.password().length() < 6) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Ungültige Registrierungsdaten"));
-        }
-
-        String normalizedEmail = req.email().trim().toLowerCase();
-        if (userRepository.existsByEmail(normalizedEmail) || userRepository.existsByEmail(req.email().trim())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "E-Mail ist bereits registriert"));
-        }
-
-        User user = new User();
-        user.setName(req.name().trim());
-        user.setEmail(normalizedEmail);
-        user.setPassword(passwordEncoder.encode(req.password()));
-        user.setCreatedAt(LocalDateTime.now());
-        user.setLastLoginAt(LocalDateTime.now());
-
-        User savedUser = userRepository.save(user);
-        session.setAttribute(USER_ID, savedUser.getId());
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(toUserMap(savedUser));
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse register(@RequestBody RegisterRequest request) {
+        return UserResponse.from(authService.register(request.name(), request.email(), request.password()));
     }
 
+    /**
+     * Meldet einen Benutzer an und merkt sich das Konto in der Sitzung.
+     * @param request E-Mail und Passwort
+     * @param http aktuelle Anfrage
+     * @return angemeldetes Konto
+     */
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest req, HttpSession session) {
-        String rawEmail = req.email();
-        String password = req.password();
-
-        if (rawEmail == null || rawEmail.isBlank() || password == null || password.isBlank()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "E-Mail oder Passwort falsch"));
-        }
-
-        String normalizedEmail = rawEmail.trim().toLowerCase();
-        Optional<User> userOpt = userRepository.findByEmail(normalizedEmail);
-        if (userOpt.isEmpty()) {
-            userOpt = userRepository.findByEmail(rawEmail.trim());
-        }
-
-        if (userOpt.isPresent()) {
-            User user = userOpt.get();
-            String storedPassword = user.getPassword();
-            boolean matches = storedPassword != null && (
-                    storedPassword.equals(password) ||
-                    (storedPassword.startsWith("$2") && passwordEncoder.matches(password, storedPassword))
-            );
-
-            if (matches) {
-                if (user.getStatus() != null && !"ACTIVE".equalsIgnoreCase(user.getStatus().name())) {
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("message", "Dieses Konto ist gesperrt."));
-                }
-                user.setLastLoginAt(LocalDateTime.now());
-                userRepository.save(user);
-                session.setAttribute(USER_ID, user.getId());
-                return ResponseEntity.ok(toUserMap(user));
-            }
-        }
-
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "E-Mail oder Passwort falsch"));
+    public UserResponse login(@RequestBody LoginRequest request, HttpServletRequest http) {
+        User user = authService.login(request.email(), request.password());
+        http.getSession(true);
+        // Neue Sitzungs-ID nach der Anmeldung: eine vorher bekannte ID ist danach wertlos
+        http.changeSessionId();
+        http.getSession().setAttribute(USER_ID, user.getId());
+        return UserResponse.from(user);
     }
 
-    @GetMapping("/me")
-    public ResponseEntity<?> me(HttpSession session) {
-        Object idObj = session.getAttribute(USER_ID);
-        if (idObj == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
-        }
-        Long userId = (Long) idObj;
-        return userRepository.findById(userId)
-                .<ResponseEntity<?>>map(user -> ResponseEntity.ok(toUserMap(user)))
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Benutzer nicht gefunden")));
-    }
-
-    @PutMapping("/profile")
-    public ResponseEntity<?> updateProfile(@RequestBody UpdateProfileRequest req, HttpSession session) {
-        Object idObj = session.getAttribute(USER_ID);
-        if (idObj == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
-        }
-
-        Optional<User> userOpt = userRepository.findById((Long) idObj);
-        if (userOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
-        }
-
-        if (req.name() == null || req.name().isBlank()
-                || req.email() == null || req.email().isBlank() || !req.email().contains("@")) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Bitte gültigen Namen und E-Mail eingeben."));
-        }
-
-        User user = userOpt.get();
-        String newEmail = req.email().trim().toLowerCase();
-
-        if (!newEmail.equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmail(newEmail)) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "Diese E-Mail-Adresse wird bereits verwendet."));
-        }
-
-        user.setName(req.name().trim());
-        user.setEmail(newEmail);
-
-        if (req.avatar() != null) {
-            user.setAvatar(req.avatar().isBlank() ? null : req.avatar());
-        }
-
-        User savedUser = userRepository.save(user);
-        return ResponseEntity.ok(toUserMap(savedUser));
-    }
-
-    @PutMapping("/password")
-    public ResponseEntity<?> changePassword(@RequestBody ChangePasswordRequest req, HttpSession session) {
-        Object idObj = session.getAttribute(USER_ID);
-        if (idObj == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
-        }
-
-        Optional<User> userOpt = userRepository.findById((Long) idObj);
-        if (userOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
-        }
-
-        if (req.currentPassword() == null || req.currentPassword().isBlank()
-                || req.newPassword() == null || req.newPassword().length() < 6) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Das neue Passwort muss mindestens 6 Zeichen lang sein."));
-        }
-
-        User user = userOpt.get();
-        String storedPassword = user.getPassword();
-        boolean matches = storedPassword != null && (
-                storedPassword.equals(req.currentPassword()) ||
-                (storedPassword.startsWith("$2") && passwordEncoder.matches(req.currentPassword(), storedPassword))
-        );
-
-        if (!matches) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", "Aktuelles Passwort ist falsch."));
-        }
-
-        user.setPassword(passwordEncoder.encode(req.newPassword()));
-        userRepository.save(user);
-        return ResponseEntity.ok(Map.of("message", "Passwort erfolgreich geändert."));
-    }
-
-    @DeleteMapping("/account")
-    public ResponseEntity<?> deleteAccount(HttpSession session) {
-        Object idObj = session.getAttribute(USER_ID);
-        if (idObj == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Nicht angemeldet"));
-        }
-
-        Long userId = (Long) idObj;
-        Optional<User> userOpt = userRepository.findById(userId);
-        if (userOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Benutzer nicht gefunden"));
-        }
-
-        User user = userOpt.get();
-        if (user.getRole() != null && "ADMIN".equalsIgnoreCase(user.getRole().name())) {
-            long adminCount = userRepository.findAll().stream()
-                    .filter(u -> u.getRole() != null && "ADMIN".equalsIgnoreCase(u.getRole().name()))
-                    .count();
-            if (adminCount <= 1) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(Map.of("message", "Der letzte Administrator kann nicht gelöscht werden."));
-            }
-        }
-
-        userRepository.deleteById(userId);
-        session.invalidate();
-        return ResponseEntity.noContent().build();
-    }
-
+    /**
+     * Beendet die Sitzung.
+     * @param session aktuelle Sitzung
+     */
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout(HttpSession session) {
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void logout(HttpSession session) {
         session.invalidate();
-        return ResponseEntity.noContent().build();
     }
 
-    private Map<String, Object> toUserMap(User user) {
-        Map<String, Object> map = new LinkedHashMap<>();
-        map.put("id", user.getId());
-        map.put("name", user.getName() != null ? user.getName() : "");
-        map.put("email", user.getEmail());
-        map.put("avatar", user.getAvatar() != null ? user.getAvatar() : "");
-        map.put("role", user.getRole() != null ? user.getRole().name() : "USER");
-        map.put("status", user.getStatus() != null ? user.getStatus().name() : "ACTIVE");
-        map.put("createdAt", user.getCreatedAt() != null ? user.getCreatedAt().toString() : null);
-        map.put("lastLoginAt", user.getLastLoginAt() != null ? user.getLastLoginAt().toString() : null);
-        return map;
+    /**
+     * Liefert das angemeldete Konto.
+     * @param session aktuelle Sitzung
+     * @return eigenes Konto
+     */
+    @GetMapping("/me")
+    public UserResponse me(HttpSession session) {
+        return UserResponse.from(authService.getCurrentUser(userId(session)));
+    }
+
+    /**
+     * Ändert Name, E-Mail und Profilbild des eigenen Kontos.
+     * @param request neue Daten
+     * @param session aktuelle Sitzung
+     * @return aktualisiertes Konto
+     */
+    @PutMapping("/profile")
+    public UserResponse updateProfile(@RequestBody UpdateProfileRequest request, HttpSession session) {
+        return UserResponse.from(authService.updateProfile(
+                userId(session), request.name(), request.email(), request.avatar()));
+    }
+
+    /**
+     * Ändert das eigene Passwort.
+     * @param request aktuelles und neues Passwort
+     * @param session aktuelle Sitzung
+     * @return Bestätigung
+     */
+    @PutMapping("/password")
+    public MessageResponse changePassword(@RequestBody ChangePasswordRequest request, HttpSession session) {
+        authService.changePassword(userId(session), request.currentPassword(), request.newPassword());
+        return new MessageResponse("Passwort erfolgreich geändert.");
+    }
+
+    /**
+     * Löscht das eigene Konto und beendet die Sitzung.
+     * @param session aktuelle Sitzung
+     */
+    @DeleteMapping("/account")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteAccount(HttpSession session) {
+        authService.deleteAccount(userId(session));
+        session.invalidate();
+    }
+
+    private static Long userId(HttpSession session) {
+        return (Long) session.getAttribute(USER_ID);
     }
 }
