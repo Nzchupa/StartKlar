@@ -27,7 +27,8 @@
         .btn-secondary { background: #e0e0e0; color: #333; }
     </style>
 </head>
-<body>
+<body data-auth-required="true"
+      data-login-url="auth/login.html">
     <header class="site-header">
         <div class="container">
             <a class="site-logo" href="../index.html">StartKlar</a>
@@ -85,5 +86,7 @@
             <span id="backend-status" class="backend-status">Klick-Prototyp (Vorschau)</span>
         </div>
     </footer>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
 </body>
 </html>

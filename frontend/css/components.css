@@ -142,3 +142,39 @@ input:focus, select:focus, textarea:focus {
   .kpi-grid { grid-template-columns: 1fr; }
   .btn-group > a, .btn-group > button { flex: 1 1 auto; }
 }
+
+/* Hinweis für nicht angemeldete Benutzer */
+.login-required-notice {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 32px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.login-required-notice h2 {
+    margin-bottom: 12px;
+    color: #1f2937;
+}
+
+.login-required-notice p {
+    margin-bottom: 24px;
+    color: #6b7280;
+}
+
+.login-required-notice a {
+    display: inline-block;
+    padding: 12px 24px;
+    color: #ffffff;
+    background: #2563eb;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-required-notice a:hover {
+    background: #1d4ed8;
+}

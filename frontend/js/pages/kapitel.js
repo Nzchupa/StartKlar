@@ -1,41 +1,5 @@
 
-const chapters = [
-    {
-        title: "Geschäftsidee",
-        type: "BUSINESS_IDEA",
-        label: "Beschreibe deine Geschäftsidee:",
-        help: "Erkläre, welches Problem dein Unternehmen löst und welches Produkt oder welche Dienstleistung du anbietest.",
-        example: "Beispiel: Ein lokaler Lieferservice für gesunde Mahlzeiten."
-    },
-    {
-        title: "Markt und Wettbewerb",
-        type: "MARKET_ANALYSIS",
-        label: "Beschreibe deinen Markt und deine Konkurrenz:",
-        help: "Überlege, wer deine Kunden sind, wie groß dein Markt ist und welche Wettbewerber es gibt.",
-        example: "Beispiel: Berufstätige in deiner Stadt, die wenig Zeit zum Kochen haben."
-    },
-    {
-        title: "Marketing",
-        type: "MARKETING",
-        label: "Wie möchtest du deine Kunden erreichen?",
-        help: "Beschreibe, wie du auf dein Unternehmen aufmerksam machen und Kunden gewinnen möchtest.",
-        example: "Beispiel: Werbung über soziale Medien und Flyer."
-    },
-    {
-        title: "Team und Organisation",
-        type: "TEAM",
-        label: "Wer arbeitet in deinem Unternehmen?",
-        help: "Beschreibe, wer welche Aufgaben übernimmt und wie dein Unternehmen organisiert ist.",
-        example: "Beispiel: Eine Person übernimmt die Geschäftsführung, eine weitere den Verkauf."
-    },
-    {
-        title: "Finanzplan",
-        type: "FINANCE",
-        label: "Welche Einnahmen und Ausgaben erwartest du?",
-        help: "Überlege, welche Kosten entstehen und wie viel Umsatz du erwartest.",
-        example: "Beispiel: Monatliche Einnahmen von 3.000 Euro und Ausgaben von 2.000 Euro."
-    }
-];
+let chapters = [];
 
 let currentChapter = 0;
 let planId = new URLSearchParams(window.location.search).get("planId");
@@ -52,20 +16,21 @@ const nextButton = document.getElementById("next-button");
 const saveStatus = document.getElementById("save-status");
 const chapterList = document.getElementById("chapter-list");
 
-const storageKey = "startklar-chapter-answers";
+
 
 async function loadAnswers() {
     try {
-        const savedChapters = await Api.getChapters(planId);
+        chapters = await Api.getChapters(planId);
+        chapterList.innerHTML = "";
 
-        savedChapters.forEach(chapter => {
-            const index = chapters.findIndex(
-                item => item.type === chapter.type
-            );
+chapters.forEach(chapter => {
+    const item = document.createElement("li");
+    item.textContent = chapter.title;
+    chapterList.appendChild(item);
+});
 
-            if (index !== -1) {
-                answers[index] = chapter.content || "";
-            }
+        chapters.forEach((chapter, index) => {
+            answers[index] = chapter.content || "";
         });
 
     } catch (error) {
@@ -74,27 +39,31 @@ async function loadAnswers() {
     }
 }
 
-async function saveAnswer() {
+async function saveAnswer(markCompleted = false) {
     answers[currentChapter] = inputElement.value;
 
     try {
-        const planId = new URLSearchParams(window.location.search).get("planId");
-
         if (!planId) {
             saveStatus.textContent = "Kein Businessplan ausgewählt.";
-            return;
+            return false;
         }
+
+        const completed =
+            markCompleted || inputElement.value.trim().length > 0;
 
         await Api.saveChapter(
             planId,
             chapters[currentChapter].type,
             inputElement.value,
-            false
+            completed
         );
 
         saveStatus.textContent = "Alle Eingaben erfolgreich gespeichert.";
+        return true;
     } catch (error) {
-        saveStatus.textContent = "Speichern fehlgeschlagen: " + error.message;
+        saveStatus.textContent =
+            "Speichern fehlgeschlagen: " + error.message;
+        return false;
     }
 }
  
@@ -103,9 +72,9 @@ function renderChapter() {
     const chapter = chapters[currentChapter];
    
     titleElement.textContent = chapter.title;
-    chapterLabel.textContent = chapter.label;
+    chapterLabel.textContent = "Beschreibe dein Kapitel:";
     inputElement.value = answers[currentChapter] || "";
-    inputElement.setAttribute("aria-label", chapter.label);
+    inputElement.setAttribute("aria-label", chapter.title);
     helpElement.textContent = chapter.help;
     exampleElement.textContent = chapter.example;
 
@@ -124,17 +93,28 @@ function renderChapter() {
 }
 
 previousButton.addEventListener("click", async () => {
-    await saveAnswer();
+    const saved = await saveAnswer();
+    if (!saved) {
+        return;
+    }
 
     if (currentChapter > 0) {
         currentChapter--;
-        await Api.saveLastChapter(planId, chapters[currentChapter].type);
+
+        await Api.saveLastChapter(
+            planId,
+            chapters[currentChapter].type
+        );
+
         renderChapter();
     }
 });
 
 nextButton.addEventListener("click", async () => {
-    await saveAnswer();
+    const saved = await saveAnswer(true);
+    if (!saved) {
+        return;
+    }
 
     if (currentChapter < chapters.length - 1) {
         currentChapter++;
@@ -151,7 +131,6 @@ nextButton.addEventListener("click", async () => {
     }
 });
 
-inputElement.addEventListener("input", saveAnswer);
 
 async function initializeChapters() {
     try {
